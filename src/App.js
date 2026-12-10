@@ -12,7 +12,34 @@ class App extends React.Component {
       currentPage: "homepage",
       hideLoadingPage: false,
       showHomepage: false,
+      menuOpen: false,
+      lightboxSrc: null,
     }
+  }
+
+  componentDidMount() {
+    this.onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        this.setState({ menuOpen: false, lightboxSrc: null });
+        document.body.style.overflow = "";
+      }
+    };
+    window.addEventListener("keydown", this.onKeyDown);
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.lightboxSrc !== this.state.lightboxSrc) {
+      document.body.style.overflow = this.state.lightboxSrc ? "hidden" : "";
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("keydown", this.onKeyDown);
+    document.body.style.overflow = "";
+  }
+
+  openLightbox(src) {
+    this.setState({ lightboxSrc: src });
   }
 
   render() {
@@ -36,7 +63,8 @@ class App extends React.Component {
       window.scroll({top: 0, left: 0, behavior: 'smooth' });
 
       this.setState({
-        currentPage: "aboutus"
+        currentPage: "aboutus",
+        menuOpen: false,
       });
     }
 
@@ -44,7 +72,8 @@ class App extends React.Component {
       window.scroll({top: 0, left: 0, behavior: 'smooth' });
 
       this.setState({
-        currentPage: "homepage"
+        currentPage: "homepage",
+        menuOpen: false,
       });
     }
 
@@ -52,7 +81,8 @@ class App extends React.Component {
       window.scroll({top: 0, left: 0, behavior: 'smooth' });
 
       this.setState({
-        currentPage: "menu"
+        currentPage: "menu",
+        menuOpen: false,
       });
     }
 
@@ -60,7 +90,8 @@ class App extends React.Component {
       window.scroll({top: 0, left: 0, behavior: 'smooth' });
 
       this.setState({
-        currentPage: "deliveryinfo"
+        currentPage: "deliveryinfo",
+        menuOpen: false,
       });
     }
 
@@ -68,13 +99,25 @@ class App extends React.Component {
       window.scroll({top: 0, left: 0, behavior: 'smooth' });
 
       this.setState({
-        currentPage: "contactus"
+        currentPage: "contactus",
+        menuOpen: false,
       });
     }
 
     const navbar = (
-      <div className="navbar">
-        <img className="navbar-logo" src="images/dmlogo.png" onClick={navigateToHomepage}/>
+      <div className={this.state.menuOpen ? "navbar navbar-open" : "navbar"}>
+        <img className="navbar-logo" src="images/dmlogo.png" alt="東門餃子館" onClick={navigateToHomepage}/>
+        <button
+          type="button"
+          className="navbar-toggle"
+          aria-label={this.state.menuOpen ? "關閉選單" : "開啟選單"}
+          aria-expanded={this.state.menuOpen}
+          onClick={() => this.setState({ menuOpen: !this.state.menuOpen })}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         <div className="navbar-item" onClick={navigateToAboutUsPage}>
           東門歷史
         </div>
@@ -94,7 +137,7 @@ class App extends React.Component {
       <>
         <hr className="footer-divider"/>
         <div className="footer">
-          <div className="footer-item" style={{justifySelf: "start"}}>
+          <div className="footer-item footer-item-start">
 
             <div className="contact-info">
   <div className="row">
@@ -135,7 +178,7 @@ class App extends React.Component {
 </div>
 
           </div>
-          <div className="footer-item" style={{justifySelf: "end", textAlign: "right"}}>
+          <div className="footer-item footer-item-end">
             <span>
               <a href="https://maps.app.goo.gl/CqFkUW5v8ETERUJT6" target="_blank">
                 <img className="footer-icon" src="images/googlemapsicon.svg"/>
@@ -227,7 +270,7 @@ class App extends React.Component {
             東門歷史
           </div>
           <div className="aboutus-full-line" style={{textIndent: "2em"}}>
-            民國50年的某的傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓的更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有50餘個寒暑！
+            民國50年的某個傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓的更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有60餘個寒暑！
           </div>
           <div>
             日子一天天過去，店裡面用的麵粉從一天不到半包慢慢變成兩包，三包，老老闆也退休了，換上剛過門的媳婦，小老闆帶著新婚妻子忙碌的招呼往來的客人，口碑在人來人往中慢慢的傳遞開來，原來的攤車早已經不堪使用！終於在民國57年遷到餃子館現址，在老闆細心研究並參考山東老家道地的口味，水餃從1種 2種 3種，到現在有了蒸餃，鍋貼，生意是一天比一天好。
@@ -254,12 +297,22 @@ class App extends React.Component {
             美食介紹
           </div>
           <div className="menu-container">
-            <img className="menu-image" src="images/menu-first-page.jpg"/>
+            <img
+              className="menu-image zoomable-image"
+              src="images/menu-first-page.jpg"
+              alt="菜單"
+              onClick={() => this.openLightbox("images/menu-first-page.jpg")}
+            />
             <div className="menu-image-bottom-text">
               * 更多品項及季節限定菜色請至外帶自取網頁查看 *
             </div>
             <br/><br/><br/><br/>
-            <img className="menu-image" src="images/menu-second-page.jpg"/>
+            <img
+              className="menu-image zoomable-image"
+              src="images/menu-second-page.jpg"
+              alt="菜單"
+              onClick={() => this.openLightbox("images/menu-second-page.jpg")}
+            />
             <div className="menu-image-bottom-text">
               * 更多品項及季節限定菜色請至外帶自取網頁查看 *
             </div>
@@ -292,7 +345,12 @@ class App extends React.Component {
             * 宅配金額滿＄2000，可享免運費優惠 *
           </div>
           <div className="deliveryinfo-price">
-            <img className="deliveryinfo-priceimage" src="images/deliveryprices.jpg"/>
+            <img
+              className="deliveryinfo-priceimage zoomable-image"
+              src="images/deliveryprices.jpg"
+              alt="宅配價目表"
+              onClick={() => this.openLightbox("images/deliveryprices.jpg")}
+            />
             <div className="deliveryinfo-priceimage-bottom-text">
               * 如有需其他品項之宅配服務請來電洽詢 *
             </div>
@@ -327,12 +385,9 @@ class App extends React.Component {
   rel="noopener noreferrer"
 >
    <img
+    className="contactus-qr"
     src="images/takeout-qrcode.png"
     alt="外帶自取QRcode"
-    style={{
-      maxWidth: "400px",
-      height: "auto"
-    }}
   />
   </a>
 </div>
@@ -373,6 +428,28 @@ class App extends React.Component {
           {navbar}
           {body}
           {footer}
+          {this.state.lightboxSrc && (
+            <div
+              className="lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="放大圖片"
+              onClick={() => this.setState({ lightboxSrc: null })}
+            >
+              <button
+                type="button"
+                className="lightbox-close"
+                onClick={() => this.setState({ lightboxSrc: null })}
+              >
+                關閉
+              </button>
+              <img
+                src={this.state.lightboxSrc}
+                alt=""
+                onClick={(event) => event.stopPropagation()}
+              />
+            </div>
+          )}
         </div>
       </>
     )

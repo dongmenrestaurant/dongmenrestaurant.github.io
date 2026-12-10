@@ -17,6 +17,7 @@
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build:site": "react-scripts build && node scripts/publish-build-to-root.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
