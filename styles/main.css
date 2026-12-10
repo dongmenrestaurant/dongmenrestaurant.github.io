@@ -9,3 +9,243 @@
 * {
   box-sizing: border-box;
 }
+
+.zoomable-image {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 64px 16px 32px;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1001;
+  border: 0;
+  background: #fff;
+  color: #111;
+  font-size: 16px;
+  line-height: 1;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.lightbox img {
+  display: block;
+  width: min(1200px, 100%);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    height: 140px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    align-content: center;
+    column-gap: 0;
+    padding: 0 4px 0 0;
+    background: #fff;
+    z-index: 50;
+  }
+
+  .navbar.navbar-open {
+    height: auto;
+    align-content: stretch;
+  }
+
+  .navbar-logo {
+    width: 130px;
+    margin: 0 0 0 16px;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-item {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 16px 20px;
+    text-align: center;
+    border-top: 1px solid #eee;
+  }
+
+  .navbar.navbar-open .navbar-item {
+    display: block;
+  }
+
+  .loadingpage-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .homepage-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .homepage-about-us,
+  .homepage-food,
+  .homepage-about-us-image,
+  .homepage-food-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .homepage-about-us-image,
+  .homepage-food-image {
+    flex: none;
+    align-self: center;
+    object-fit: contain;
+  }
+
+  .homepage-about-us,
+  .homepage-food {
+    padding: 32px 20px 40px;
+  }
+
+  .homepage-section-title {
+    font-size: 28px;
+  }
+
+  .homepage-section-text {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .homepage-news {
+    height: auto;
+    min-height: 100vh;
+    padding: 48px 20px;
+  }
+
+  .homepage-button {
+    margin-left: 0;
+  }
+
+  .aboutus-paragraph {
+    grid-template-columns: 1fr;
+    font-size: 16px;
+    line-height: 1.85;
+    row-gap: 1.25em;
+    column-gap: 0;
+    padding: 32px 20px 48px;
+  }
+
+  .aboutus-title,
+  .menu-title,
+  .deliveryinfo-title,
+  .contactus-title {
+    font-size: 28px;
+  }
+
+  .aboutus-paragraph-image,
+  .aboutus-banner-image,
+  .menu-image,
+  .deliveryinfo-image,
+  .deliveryinfo-priceimage,
+  .contactus-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .menu-container {
+    margin: 0;
+  }
+
+  .menu-description,
+  .deliveryinfo-description,
+  .contactus-description {
+    padding: 32px 0 40px;
+  }
+
+  .menu-image-bottom-text,
+  .deliveryinfo-priceimage-bottom-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 8px 16px 0;
+  }
+
+  .deliveryinfo-text,
+  .deliveryinfo-texttwo,
+  .contactus-text {
+    font-size: 16px;
+    line-height: 1.75;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .deliveryinfo-price {
+    width: 100%;
+  }
+
+  .contactus-body {
+    display: block;
+  }
+
+  .contactus-qr {
+    width: min(400px, 100%);
+    max-width: 100%;
+    height: auto;
+  }
+
+  .footer {
+    width: 100%;
+    grid-template-columns: 1fr;
+    justify-items: start;
+    row-gap: 28px;
+    margin: 28px auto 36px;
+    padding: 0 20px;
+    font-size: 16px;
+  }
+
+  .footer-item,
+  .footer-item-start,
+  .footer-item-end {
+    justify-self: start;
+    text-align: left;
+    line-height: 1.7;
+  }
+
+  .footer-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 16px 8px 0;
+  }
+
+  .business-hours .row,
+  .contact-info .row {
+    grid-template-columns: max-content 1fr;
+    column-gap: 8px;
+  }
+
+  .contact-info .value {
+    white-space: normal;
+  }
+
+  .lightbox {
+    padding: 64px 0 24px;
+  }
+
+  .lightbox img {
+    width: 1600px;
+    max-width: none;
+    margin: 0;
+  }
+}

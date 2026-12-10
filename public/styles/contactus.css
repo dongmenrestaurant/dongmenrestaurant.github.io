@@ -21,3 +21,8 @@
 .contactus-text {
   font-size: 1vw;
 }
+
+.contactus-qr {
+  max-width: 400px;
+  height: auto;
+}
