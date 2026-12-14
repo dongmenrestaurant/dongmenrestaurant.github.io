@@ -3,6 +3,7 @@ import "./App.css";
 
 import React, { useEffect, useState } from 'react'
 import MobileView from "./MobileView";
+import DesktopView from "./DesktopView";
 
 class App extends React.Component {
 
@@ -255,6 +256,17 @@ class App extends React.Component {
       </div>
     );
 
+    const desktopSplash = (
+      <div
+        className={"dsplash" + (this.state.hideLoadingPage ? " splash--out" : " splash--in")}
+        aria-hidden={this.state.hideLoadingPage ? "true" : "false"}
+      >
+        <div className="dsplash__bar dsplash__bar--top" />
+        <img src="/images/newhomepage.jpg" alt="東門餃子館" />
+        <div className="dsplash__bar dsplash__bar--bottom" />
+      </div>
+    );
+
     let body = undefined;
 
     const homepageBody = (
@@ -464,10 +476,22 @@ class App extends React.Component {
           {loadingPageBody}
         </div>
         {splash}
+        {desktopSplash}
         <div className={this.state.showHomepage? "fade-in" : "fade-out"}>
           {navbar}
           {body}
           {footer}
+          <DesktopView
+            page={this.state.currentPage}
+            onNavigate={(next) => {
+              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+              this.setState({ currentPage: next, menuOpen: false });
+            }}
+            onOpenLightbox={(src) => this.openLightbox(src)}
+            lightboxSrc={this.state.lightboxSrc}
+            onCloseLightbox={() => this.setState({ lightboxSrc: null })}
+          />
           <MobileView
             page={this.state.currentPage}
             menuOpen={this.state.menuOpen}
