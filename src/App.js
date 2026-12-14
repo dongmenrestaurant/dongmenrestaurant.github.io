@@ -25,7 +25,51 @@ class App extends React.Component {
         document.body.style.overflow = "";
       }
     };
+    this.onPageShow = (event) => {
+      if (event.persisted) this.startOpeningAnimation();
+    };
     window.addEventListener("keydown", this.onKeyDown);
+    window.addEventListener("pageshow", this.onPageShow);
+    this.startOpeningAnimation();
+  }
+
+  startOpeningAnimation() {
+    if (this.splashTimers) this.splashTimers.forEach(clearTimeout);
+    clearTimeout(this.splashImageFallback);
+    const arm = () => {
+      this.splashTimers = [
+        setTimeout(() => {
+          if (this._unmounted) return;
+          this.setState({ hideLoadingPage: true });
+        }, 1000),
+        setTimeout(() => {
+          if (this._unmounted) return;
+          this.setState({ showHomepage: true });
+        }, 1500),
+      ];
+    };
+    const mobile = window.matchMedia("(max-width: 768px)").matches;
+    if (!mobile) {
+      arm();
+      return;
+    }
+    this.setState({ hideLoadingPage: false, showHomepage: false, menuOpen: false });
+    let armed = false;
+    const beginAfterPaint = () => {
+      if (armed || this._unmounted) return;
+      armed = true;
+      clearTimeout(this.splashImageFallback);
+      requestAnimationFrame(() => requestAnimationFrame(arm));
+    };
+    const splashImage = document.querySelector(".splash img");
+    this.splashImageFallback = setTimeout(beginAfterPaint, 8000);
+    const go = () => beginAfterPaint();
+    if (!splashImage || splashImage.complete) {
+      go();
+      return;
+    }
+    splashImage.addEventListener("load", go, { once: true });
+    splashImage.addEventListener("error", go, { once: true });
   }
 
   componentDidUpdate() {
@@ -35,7 +79,11 @@ class App extends React.Component {
   }
 
   componentWillUnmount() {
+    this._unmounted = true;
+    if (this.splashTimers) this.splashTimers.forEach(clearTimeout);
+    clearTimeout(this.splashImageFallback);
     window.removeEventListener("keydown", this.onKeyDown);
+    window.removeEventListener("pageshow", this.onPageShow);
     document.body.classList.remove("menu-open", "lightbox-open");
     document.body.style.overflow = "";
   }
@@ -48,18 +96,6 @@ class App extends React.Component {
     const onSubmit = (event) => {
       event.preventDefault();
     };
-
-    const hideLoadingPage = () => {
-      this.setState({
-        hideLoadingPage: true
-      });
-    }
-
-    const showHomepage = () => {
-      this.setState({
-        showHomepage: true
-      });
-    }
 
     const navigateToAboutUsPage = () => {
       window.scroll({top: 0, left: 0, behavior: 'smooth' });
@@ -108,7 +144,7 @@ class App extends React.Component {
 
     const navbar = (
       <div className={this.state.menuOpen ? "navbar navbar-open" : "navbar"}>
-        <img className="navbar-logo" src="images/dmlogo.png" alt="東門餃子館" onClick={navigateToHomepage}/>
+        <img className="navbar-logo" src="/images/dmlogo.png" alt="東門餃子館" onClick={navigateToHomepage}/>
         <button
           type="button"
           className="navbar-toggle"
@@ -183,17 +219,17 @@ class App extends React.Component {
           <div className="footer-item footer-item-end">
             <span>
               <a href="https://maps.app.goo.gl/CqFkUW5v8ETERUJT6" target="_blank">
-                <img className="footer-icon" src="images/googlemapsicon.svg"/>
+                <img className="footer-icon" src="/images/googlemapsicon.svg"/>
               </a>
             </span>
             <span>
               <a href="https://www.facebook.com/profile.php?id=100064091051137&mibextid=PtKPJ9" target="_blank">
-                <img className="footer-icon" src="images/facebookicon.svg"/>
+                <img className="footer-icon" src="/images/facebookicon.svg"/>
               </a>
             </span>
             <span>
               <a href="mailto:dumpling.tw@gmail.com" target="_blank">
-                <img className="footer-icon" src="images/emailicon.svg"/>
+                <img className="footer-icon" src="/images/emailicon.svg"/>
               </a>
             </span>
             <div>
@@ -205,14 +241,18 @@ class App extends React.Component {
     );
 
     const loadingPageBody = (
-      <>
-        <img className="loadingpage-image" src="images/newhomepage.jpg" alt="" />
-        <div className="splash">
-          <div className="splash__bar splash__bar--top" />
-          <img src="images/newhomepage.jpg" alt="東門餃子館" />
-          <div className="splash__bar splash__bar--bottom" />
-        </div>
-      </>
+      <img className="loadingpage-image" src="/images/newhomepage.jpg" alt="" />
+    );
+
+    const splash = (
+      <div
+        className={"splash" + (this.state.hideLoadingPage ? " splash--out" : " splash--in")}
+        aria-hidden={this.state.hideLoadingPage ? "true" : "false"}
+      >
+        <div className="splash__bar splash__bar--top" />
+        <img src="/images/newhomepage.jpg" alt="東門餃子館" />
+        <div className="splash__bar splash__bar--bottom" />
+      </div>
     );
 
     let body = undefined;
@@ -231,10 +271,10 @@ class App extends React.Component {
               了解更多
             </div>
           </div>
-          <img className="homepage-about-us-image" src="images/picture2.jpg"/>
+          <img className="homepage-about-us-image" src="/images/picture2.jpg"/>
         </div>
         <div className="homepage-row">
-          <img className="homepage-food-image" src="images/foodpicture.jpg" />
+          <img className="homepage-food-image" src="/images/foodpicture.jpg" />
           <div className="homepage-food">
             <div className="homepage-section-title">
               美食介紹
@@ -273,7 +313,7 @@ class App extends React.Component {
 
     const aboutUsBody = (
       <div className="aboutus-body">
-        <img className="aboutus-banner-image" src="images/aboutusbanner.jpg"/>
+        <img className="aboutus-banner-image" src="/images/aboutusbanner.jpg"/>
         <div className="aboutus-paragraph">
           <div className="aboutus-title">
             東門歷史
@@ -284,23 +324,23 @@ class App extends React.Component {
           <div>
             日子一天天過去，店裡面用的麵粉從一天不到半包慢慢變成兩包，三包，老老闆也退休了，換上剛過門的媳婦，小老闆帶著新婚妻子忙碌的招呼往來的客人，口碑在人來人往中慢慢的傳遞開來，原來的攤車早已經不堪使用！終於在民國57年遷到餃子館現址，在老闆細心研究並參考山東老家道地的口味，水餃從1種 2種 3種，到現在有了蒸餃，鍋貼，生意是一天比一天好。
           </div>
-          <img className="aboutus-paragraph-image" src="images/aboutus1.jpg"/>
-          <img className="aboutus-paragraph-image" src="images/aboutus2.jpg"/>
+          <img className="aboutus-paragraph-image" src="/images/aboutus1.jpg"/>
+          <img className="aboutus-paragraph-image" src="/images/aboutus2.jpg"/>
           <div>
             還記得老人家們提起當年的小故事，有一則是形容當時的生意，ㄧ到晚上12點下班時間，小學徒趕忙跑去上門板，準備打烊，而晚到的客人邊跑邊喊“別關門！別關門！等我啊～”，兩人在門裡門外爭執的畫面，在當年外食不方便的年代，可是天天上演的。想當然爾，每次都是客人贏了，而小學徒不免要唉上老闆的一頓罵，也別怪小學徒不懂人情，一天十四.五個鐘頭不停的擀水餃皮，實在是令人吃不消啊！一晃眼，年輕的老闆也變成了滿頭華髮的老人家了。
           </div>
           <div className="aboutus-full-line">
             在他老人家65歲，準備作心臟手術前，他把小兒子叫到跟前，把掌管餃子館的鑰匙交給了他，並仔細訓示經營之道，這是第二次交接也是餃子館第三任的老闆。
           </div>
-          <img className="aboutus-paragraph-image" src="images/aboutus3.jpg"/>
-          <img className="aboutus-paragraph-image" src="images/aboutus4.jpg"/>
+          <img className="aboutus-paragraph-image" src="/images/aboutus3.jpg"/>
+          <img className="aboutus-paragraph-image" src="/images/aboutus4.jpg"/>
         </div>
       </div>
     );
 
     const menuBody = (
       <div className="menu-body">
-        <img className="menu-image" src="images/menubanner.jpg"/>
+        <img className="menu-image" src="/images/menubanner.jpg"/>
         <div className="menu-description">
           <div className="menu-title">
             美食介紹
@@ -308,7 +348,7 @@ class App extends React.Component {
           <div className="menu-container">
             <img
               className="menu-image zoomable-image"
-              src="images/menu-first-page.jpg"
+              src="/images/menu-first-page.jpg"
               alt="菜單"
               onClick={() => this.openLightbox("images/menu-first-page.jpg")}
             />
@@ -318,7 +358,7 @@ class App extends React.Component {
             <br/><br/><br/><br/>
             <img
               className="menu-image zoomable-image"
-              src="images/menu-second-page.jpg"
+              src="/images/menu-second-page.jpg"
               alt="菜單"
               onClick={() => this.openLightbox("images/menu-second-page.jpg")}
             />
@@ -332,7 +372,7 @@ class App extends React.Component {
 
     const deliveryInfoBody = (
       <div className="deliveryinfo-body">
-        <img className="deliveryinfo-image" src="images/deliveryinfobanner.jpg"/>
+        <img className="deliveryinfo-image" src="/images/deliveryinfobanner.jpg"/>
         <div className="deliveryinfo-description">
           <div className="deliveryinfo-title">
             外送資訊
@@ -356,7 +396,7 @@ class App extends React.Component {
           <div className="deliveryinfo-price">
             <img
               className="deliveryinfo-priceimage zoomable-image"
-              src="images/deliveryprices.jpg"
+              src="/images/deliveryprices.jpg"
               alt="宅配價目表"
               onClick={() => this.openLightbox("images/deliveryprices.jpg")}
             />
@@ -370,7 +410,7 @@ class App extends React.Component {
 
     const contactUsBody = (
       <div className="contactus-body">
-        <img className="contactus-image" src="images/contactusbanner.jpg"/>
+        <img className="contactus-image" src="/images/contactusbanner.jpg"/>
         <div className="contactus-description">
           <div className="contactus-title">
             外帶自取
@@ -395,7 +435,7 @@ class App extends React.Component {
 >
    <img
     className="contactus-qr"
-    src="images/takeout-qrcode.png"
+    src="/images/takeout-qrcode.png"
     alt="外帶自取QRcode"
   />
   </a>
@@ -403,16 +443,6 @@ class App extends React.Component {
         </div>
       </div>
     );
-
-    if(!this.state.hideLoadingPage) {
-      setTimeout(() => {
-          hideLoadingPage();
-      }, 1000);
-
-      setTimeout(() => {
-          showHomepage();
-      }, 1500);
-    }
 
     if(this.state.currentPage === "homepage") {
       body = homepageBody;
@@ -433,6 +463,7 @@ class App extends React.Component {
         <div className={this.state.hideLoadingPage? "fade-out" : "fade-in"}>
           {loadingPageBody}
         </div>
+        {splash}
         <div className={this.state.showHomepage? "fade-in" : "fade-out"}>
           {navbar}
           {body}
@@ -442,7 +473,8 @@ class App extends React.Component {
             menuOpen={this.state.menuOpen}
             onToggleMenu={() => this.setState({ menuOpen: !this.state.menuOpen })}
             onNavigate={(page) => {
-              window.scroll({ top: 0, left: 0, behavior: "smooth" });
+              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
               this.setState({ currentPage: page, menuOpen: false });
             }}
             onOpenLightbox={(src) => this.openLightbox(src)}

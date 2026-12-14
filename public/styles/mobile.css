@@ -4,14 +4,14 @@
   font-style:normal;
   font-weight:100 900;
   font-display:swap;
-  src:url("../fonts/GenYoMin2TW-B.subset.woff2") format("woff2");
+  src:url("/fonts/GenYoMin2TW-B.subset.woff2") format("woff2");
 }
 @font-face{
   font-family:"Noto Sans TC";
   font-style:normal;
   font-weight:100 900;
   font-display:swap;
-  src:url("../fonts/NotoSansTC-subset.woff2") format("woff2");
+  src:url("/fonts/NotoSansTC-subset.woff2") format("woff2");
 }
 .m-root,.splash{display:none}
 
@@ -141,7 +141,7 @@ body.menu-open{overflow:hidden}
 .social{display:flex;gap:14px;margin-top:28px;position:relative}
 .social a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);color:var(--ink);background:#fff}
 .social i{width:28px;height:28px;display:block;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
-.social .i-map{--icon:url("../images/googlemapsicon.svg")}.social .i-fb{--icon:url("../images/facebookicon.svg")}.social .i-mail{--icon:url("../images/emailicon.svg")}
+.social .i-map{--icon:url("/images/googlemapsicon.svg")}.social .i-fb{--icon:url("/images/facebookicon.svg")}.social .i-mail{--icon:url("/images/emailicon.svg")}
 .copyright{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);text-align:center;letter-spacing:.04em;position:relative}
 
 .news+.site-footer{margin-top:0}
@@ -206,8 +206,8 @@ body.menu-open{overflow:hidden}
 /* ---------- 開頭動畫（原站 loading page） ---------- */
 .splash{position:fixed;inset:0;z-index:200;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .splash__bar{flex:1 1 0;background-size:100% 100%;background-repeat:no-repeat}
-.splash__bar--top{background-image:url("../images/mobile/splash-top.png")}
-.splash__bar--bottom{background-image:url("../images/mobile/splash-bottom.png")}
+.splash__bar--top{background-image:url("/images/mobile/splash-top.png")}
+.splash__bar--bottom{background-image:url("/images/mobile/splash-bottom.png")}
 .splash img{display:block;flex:none;width:100%;height:auto;object-fit:contain}
 
 /* ==========================================================================
@@ -293,7 +293,7 @@ body{background:var(--paper)}
 
 /* 選單底部：小 Logo 改為頁尾同一組連結圖示（沿用 .social 樣式），置於原本 Logo 的位置 */
 .nav-extra .social{margin-top:36px}
-.nav-extra .social .i-ig{--icon:url("../images/instagramicon.svg")}
+.nav-extra .social .i-ig{--icon:url("/images/instagramicon.svg")}
 
 /* index.css 在這個檔之後載入，會蓋掉 body 的字型與 margin。提高特異性把 v7 的設定搶回來。 */
 html body{
@@ -307,4 +307,98 @@ html body{
   background:var(--paper);
 }
 
+/* 開頭動畫獨立於淡出容器之外，避免被 height:0 / overflow:hidden 裁掉 */
+.splash{
+  display:flex !important;
+  position:fixed;
+  inset:0;
+  z-index:400;
+  opacity:1;
+  visibility:visible;
+}
+.splash.splash--out{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity 500ms linear, visibility 0s linear 500ms;
+}
+
+/* 分頁切換：淡入並微微上滑 */
+.m-page{animation:m-page-in 300ms ease}
+@keyframes m-page-in{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* 選單：下滑＋淡入淡出。水平置中的 translateX 要保留。 */
+.nav-panel{
+  display:flex !important;
+  flex-direction:column;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(-50%) translateY(-16px);
+  pointer-events:none;
+  transition:opacity 300ms ease, transform 300ms ease, visibility 0s linear 300ms;
+}
+.menu-open .nav-panel{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0);
+  pointer-events:auto;
+  transition:opacity 300ms ease, transform 300ms ease, visibility 0s linear 0s;
+}
+
+/* 燈箱：淡入並輕微放大 */
+.m-root .lightbox{display:block !important;animation:m-lb-in 300ms ease}
+.m-root .lightbox.lightbox--out{animation:m-lb-out 280ms ease forwards}
+.m-root .lightbox__stage img{animation:m-lb-img 300ms ease}
+@keyframes m-lb-in{from{opacity:0}to{opacity:1}}
+@keyframes m-lb-out{from{opacity:1}to{opacity:0}}
+@keyframes m-lb-img{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.m-root .lightbox.lightbox--out .lightbox__stage img{animation:m-lb-img-out 280ms ease forwards}
+@keyframes m-lb-img-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.96)}}
+
+/* 按下回饋 */
+.m-root .tel-btn,
+.m-root .more,
+.m-root .burger,
+.m-root .nav-link,
+.m-root .enlarge__hint,
+.m-root .lightbox__close,
+.m-root .social a{
+  transition:transform 140ms ease, opacity 140ms ease;
+}
+.m-root .tel-btn:active,
+.m-root .more:active,
+.m-root .burger:active,
+.m-root .nav-link:active,
+.m-root .enlarge__hint:active,
+.m-root .social a:active{
+  transform:scale(.96);
+  opacity:.72;
+}
+
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce){
+  .m-page,
+  .splash,
+  .splash.splash--out,
+  .nav-panel,
+  .menu-open .nav-panel,
+  .m-root .lightbox,
+  .m-root .lightbox.lightbox--out,
+  .m-root .lightbox__stage img,
+  .m-root .lightbox.lightbox--out .lightbox__stage img,
+  .burger span,
+  .m-root .tel-btn,
+  .m-root .more,
+  .m-root .burger,
+  .m-root .nav-link,
+  .m-root .enlarge__hint,
+  .m-root .lightbox__close,
+  .m-root .social a{
+    animation:none !important;
+    transition:none !important;
+  }
 }
