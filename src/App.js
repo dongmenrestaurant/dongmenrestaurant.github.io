@@ -62,7 +62,7 @@ class App extends React.Component {
       clearTimeout(this.splashImageFallback);
       requestAnimationFrame(() => requestAnimationFrame(arm));
     };
-    const splashImage = document.querySelector(".splash img");
+    const splashImage = document.querySelector(".splash__bg");
     this.splashImageFallback = setTimeout(beginAfterPaint, 8000);
     const go = () => beginAfterPaint();
     if (!splashImage || splashImage.complete) {
@@ -250,9 +250,9 @@ class App extends React.Component {
         className={"splash" + (this.state.hideLoadingPage ? " splash--out" : " splash--in")}
         aria-hidden={this.state.hideLoadingPage ? "true" : "false"}
       >
-        <div className="splash__bar splash__bar--top" />
-        <img src="/images/newhomepage.jpg" alt="東門餃子館" />
-        <div className="splash__bar splash__bar--bottom" />
+        <img className="splash__bg" src="/images/picture2.jpg" alt="" />
+        <div className="splash__ov" />
+        <img className="splash__logo" src="/images/logo/logo-stacked.svg" alt="" />
       </div>
     );
 
