@@ -2,6 +2,7 @@
 import "./App.css";
 
 import React, { useEffect, useState } from 'react'
+import MobileView from "./MobileView";
 
 class App extends React.Component {
 
@@ -27,14 +28,15 @@ class App extends React.Component {
     window.addEventListener("keydown", this.onKeyDown);
   }
 
-  componentDidUpdate(prevProps, prevState) {
-    if (prevState.lightboxSrc !== this.state.lightboxSrc) {
-      document.body.style.overflow = this.state.lightboxSrc ? "hidden" : "";
-    }
+  componentDidUpdate() {
+    document.body.classList.toggle("menu-open", this.state.menuOpen);
+    document.body.classList.toggle("lightbox-open", !!this.state.lightboxSrc);
+    document.body.style.overflow = (this.state.menuOpen || this.state.lightboxSrc) ? "hidden" : "";
   }
 
   componentWillUnmount() {
     window.removeEventListener("keydown", this.onKeyDown);
+    document.body.classList.remove("menu-open", "lightbox-open");
     document.body.style.overflow = "";
   }
 
@@ -203,7 +205,14 @@ class App extends React.Component {
     );
 
     const loadingPageBody = (
-      <img className="loadingpage-image" src="images/newhomepage.jpg"/>
+      <>
+        <img className="loadingpage-image" src="images/newhomepage.jpg" alt="" />
+        <div className="splash">
+          <div className="splash__bar splash__bar--top" />
+          <img src="images/newhomepage.jpg" alt="東門餃子館" />
+          <div className="splash__bar splash__bar--bottom" />
+        </div>
+      </>
     );
 
     let body = undefined;
@@ -270,7 +279,7 @@ class App extends React.Component {
             東門歷史
           </div>
           <div className="aboutus-full-line" style={{textIndent: "2em"}}>
-            民國50年的某個傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓的更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有60餘個寒暑！
+            民國50年的某個傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓得更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有60餘個寒暑！
           </div>
           <div>
             日子一天天過去，店裡面用的麵粉從一天不到半包慢慢變成兩包，三包，老老闆也退休了，換上剛過門的媳婦，小老闆帶著新婚妻子忙碌的招呼往來的客人，口碑在人來人往中慢慢的傳遞開來，原來的攤車早已經不堪使用！終於在民國57年遷到餃子館現址，在老闆細心研究並參考山東老家道地的口味，水餃從1種 2種 3種，到現在有了蒸餃，鍋貼，生意是一天比一天好。
@@ -278,10 +287,10 @@ class App extends React.Component {
           <img className="aboutus-paragraph-image" src="images/aboutus1.jpg"/>
           <img className="aboutus-paragraph-image" src="images/aboutus2.jpg"/>
           <div>
-            還記得老人家們提起當年的小故事，有一則是形容當時的生意，ㄧ到晚上12點下班時間，小學徒趕忙跑去上門板，準備打烊，而晚到的客人邊跑邊喊“別關門！別關門！等我啊～”，兩人在門裡門外爭執的畫面，在當年外食不方便的年代，可是天天上演的。想當然爾，每次都是客人贏了，而小學徒不免要唉上老闆的一頓罵，也別怪小學徒不懂人情，一天十四.五個鐘頭不停的橄水餃皮，實在是令人吃不消啊！一晃眼，年輕的老闆也變成了滿頭華髮的老人家了。
+            還記得老人家們提起當年的小故事，有一則是形容當時的生意，ㄧ到晚上12點下班時間，小學徒趕忙跑去上門板，準備打烊，而晚到的客人邊跑邊喊“別關門！別關門！等我啊～”，兩人在門裡門外爭執的畫面，在當年外食不方便的年代，可是天天上演的。想當然爾，每次都是客人贏了，而小學徒不免要唉上老闆的一頓罵，也別怪小學徒不懂人情，一天十四.五個鐘頭不停的擀水餃皮，實在是令人吃不消啊！一晃眼，年輕的老闆也變成了滿頭華髮的老人家了。
           </div>
           <div className="aboutus-full-line">
-            在他老人家65歲，準備作心臟手術前，他把小兒子叫到跟前，把掌管餃子門的鑰匙交給了他，並仔細訓示經營之道，這是第二次交接也是餃子館第三任的老闆。
+            在他老人家65歲，準備作心臟手術前，他把小兒子叫到跟前，把掌管餃子館的鑰匙交給了他，並仔細訓示經營之道，這是第二次交接也是餃子館第三任的老闆。
           </div>
           <img className="aboutus-paragraph-image" src="images/aboutus3.jpg"/>
           <img className="aboutus-paragraph-image" src="images/aboutus4.jpg"/>
@@ -342,7 +351,7 @@ class App extends React.Component {
             <br/>
             如有訂購需求請來信或來電告知
             <br/><br/>
-            * 宅配金額滿＄2000，可享免運費優惠 *
+            * 宅配金額滿＄2200，可享免運費優惠；未滿酌收運費＄250 *
           </div>
           <div className="deliveryinfo-price">
             <img
@@ -428,6 +437,18 @@ class App extends React.Component {
           {navbar}
           {body}
           {footer}
+          <MobileView
+            page={this.state.currentPage}
+            menuOpen={this.state.menuOpen}
+            onToggleMenu={() => this.setState({ menuOpen: !this.state.menuOpen })}
+            onNavigate={(page) => {
+              window.scroll({ top: 0, left: 0, behavior: "smooth" });
+              this.setState({ currentPage: page, menuOpen: false });
+            }}
+            onOpenLightbox={(src) => this.openLightbox(src)}
+            lightboxSrc={this.state.lightboxSrc}
+            onCloseLightbox={() => this.setState({ lightboxSrc: null })}
+          />
           {this.state.lightboxSrc && (
             <div
               className="lightbox"

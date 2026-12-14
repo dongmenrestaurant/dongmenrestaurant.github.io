@@ -1,0 +1,310 @@
+/* 東門餃子館手機版 v7。只在寬度 768px 以下套用。桌面版沿用原本樣式。 */
+@font-face{
+  font-family:"GenYoMin";
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url("../fonts/GenYoMin2TW-B.subset.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Noto Sans TC";
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url("../fonts/NotoSansTC-subset.woff2") format("woff2");
+}
+.m-root,.splash{display:none}
+
+@media (max-width: 768px) {
+  .loadingpage-image,
+  .fade-in > .navbar,
+  .fade-in > .homepage-body,
+  .fade-in > .aboutus-body,
+  .fade-in > .menu-body,
+  .fade-in > .deliveryinfo-body,
+  .fade-in > .contactus-body,
+  .fade-in > .footer,
+  .fade-in > .footer-divider,
+  .fade-in > .lightbox{display:none !important}
+  .m-root{display:block}
+
+/* ==========================================================================
+   東門餃子館 手機版 v5（方案 C：水墨極簡）— 共用樣式
+   390px 設計寬度；純 CSS + inline SVG。
+   大標題：源樣明體 GenYoMin2 TW Bold（SIL OFL 1.1，可免費商用/嵌入網頁）
+   店名「東門餃子館」一律使用官方 Logo 檔（assets/logo/*.svg），不用打字。
+   ========================================================================== */
+
+:root{
+  --red:#E60013;        /* 官方 Logo 紅（由 Logo.ai 取樣 rgb(230,0,19)） */
+  --red-text:#B5000F;   /* 小字紅，對比度較高 */
+  --ink:#262626;        /* 墨黑（標題） */
+  --ink-2:#4A4A4A;      /* 內文 */
+  --ink-3:#6F6F6B;      /* 次要文字 */
+  --mist:#F3F3F0;       /* 淡墨底（區塊、頁尾） */
+  --mist-2:#E6E6E2;
+  --line:#DADAD5;
+  --gold:#B79A5A;
+  --brush:"GenYoMin","Noto Serif TC","Noto Serif CJK TC",serif;
+  --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --header-h:60px; --gutter:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0 auto;width:390px;max-width:100%;font-family:var(--sans);font-size:17px;line-height:1.95;color:var(--ink-2);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.ico{width:1em;height:1em;flex:none}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:60;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 var(--gutter);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;background:linear-gradient(180deg,rgba(40,40,40,.07),transparent);pointer-events:none}
+.brand{display:flex;align-items:center;min-height:48px}
+.brand img{height:36px;width:auto}              /* 官方橫式 logo */
+.burger{width:48px;height:48px;border:0;background:transparent;padding:0;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:.25s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px;right:12px}.burger span:nth-child(3){top:30px}
+.menu-open .burger span{background:var(--red)}
+.menu-open .burger span:nth-child(1){top:23px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.nav-panel{display:none;position:fixed;z-index:50;left:50%;transform:translateX(-50%);width:390px;max-width:100%;top:var(--header-h);overflow:hidden;background:#fff;padding:10px var(--gutter) 28px;box-shadow:0 18px 40px rgba(0,0,0,.14);border-bottom:1px solid var(--line)}
+body.menu-open{overflow:hidden}
+.menu-open .nav-panel{display:block}
+.wash{position:absolute;border-radius:50%;pointer-events:none;filter:blur(20px)}
+.w1{width:280px;height:200px;right:-100px;top:-50px;background:radial-gradient(closest-side,rgba(60,60,60,.2),transparent)}
+.w2{width:320px;height:170px;left:-130px;bottom:-40px;background:radial-gradient(closest-side,rgba(60,60,60,.13),transparent)}
+.nav-list{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.nav-list li{border-bottom:1px solid var(--line)}
+.nav-link{display:flex;align-items:center;gap:14px;min-height:72px;font-family:var(--brush);font-weight:700;font-size:36px;letter-spacing:.1em;color:var(--ink);line-height:1}
+.nav-link.is-current{color:var(--red-text)}
+
+/* ---------- 區塊 ---------- */
+.sec{padding:72px var(--gutter) 0;position:relative}
+.sec-title{position:relative;display:inline-block;font-family:var(--brush);font-weight:700;font-size:48px;letter-spacing:.06em;color:var(--ink);line-height:1.15;margin-bottom:34px;padding-bottom:12px}
+.sec-title::before{content:"";position:absolute;left:-30px;top:-30px;width:150px;height:96px;z-index:-1;background:radial-gradient(closest-side,rgba(60,60,60,.11),transparent);filter:blur(6px)}
+.sec-title::after{content:"";position:absolute;left:0;right:-24px;bottom:0;height:7px;background:linear-gradient(90deg,rgba(38,38,38,.9),rgba(38,38,38,.55) 60%,transparent);clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
+.photo{margin:0 -4px 34px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%)}
+.prose{font-size:17px;line-height:2.05;color:var(--ink-2)}
+.prose.indent{text-indent:2em}
+.prose+.prose{margin-top:1.1em}
+.news{position:relative;margin-top:84px;padding:60px var(--gutter) 56px;background:linear-gradient(180deg,var(--mist),var(--mist-2));overflow:hidden}
+.news .sec-title{margin-bottom:26px}
+.news__text span{display:block;text-wrap:balance}
+.news__text span:first-child{font-weight:700;font-size:19px;color:var(--ink);margin-bottom:8px;line-height:1.7}
+
+/* ---------- 子頁 ---------- */
+.page-top{position:relative}
+.page-banner{height:158px;overflow:hidden;margin-top:4px;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.page-banner img{width:100%;height:100%;object-fit:cover}
+.page-title{position:relative;margin:-14px var(--gutter) 0;font-family:var(--brush);font-weight:700;font-size:60px;letter-spacing:.06em;line-height:1.1;color:var(--ink);text-shadow:0 0 14px #fff,0 0 4px #fff}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:18px;font-weight:700;font-size:17px;letter-spacing:.22em;color:var(--red-text);border-bottom:1.5px solid var(--red)}
+.page-title::after{content:"";display:block;width:132px;height:7px;margin-top:10px;background:linear-gradient(90deg,rgba(38,38,38,.9),rgba(38,38,38,.5) 70%,transparent);clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
+.page-body{padding:42px var(--gutter) 10px}
+
+/* 東門歷史 */
+.history .lead{font-size:18px;line-height:2.05;color:var(--ink);padding-left:16px;border-left:2px solid var(--red)}
+.history .block{margin-top:30px}
+.history .pair{display:grid;gap:34px;margin:40px 0 8px}
+.history .pair img{width:100%;height:auto;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.history .pair figure{margin:0}
+.history .pair figure:nth-child(even),.history .pair figure:nth-child(odd){margin-left:0;margin-right:0}
+
+/* 菜單 / 價目圖：同一張原圖，用 CSS 分欄顯示 */
+.sheet{margin:30px -8px 0}
+.crop{display:block;width:100%;margin-bottom:28px;background-color:#fff;background-repeat:no-repeat;
+  background-size:calc(100% / var(--w)) auto;background-position:calc(var(--x) / (1 - var(--w)) * 100%) 0;aspect-ratio:calc(var(--w) * var(--ar));
+  box-shadow:0 0 0 1px var(--line),0 10px 24px rgba(0,0,0,.1)}
+.note{margin-top:-8px;padding:12px 14px;font-size:15px;line-height:1.7;color:var(--ink-2);text-align:center;background:var(--mist);box-shadow:inset 2px 0 0 var(--red);text-wrap:balance}
+
+/* 宅配資訊 */
+.delivery .intro{text-align:center;font-size:18px;line-height:2;color:var(--ink);text-wrap:balance}
+.free{margin:28px 0 0;padding:16px 14px;text-align:center;font-weight:700;font-size:17px;line-height:1.75;color:var(--red-text);border:1px solid var(--red);position:relative}
+.free::before{content:"";position:absolute;left:-1px;top:-1px;width:6px;bottom:-1px;background:var(--red)}
+.price-note{margin-top:-8px;font-size:15px;color:var(--ink-3);text-align:right}
+
+/* 外帶自取 */
+.takeout .call{text-align:center;padding:6px 0 0}
+.takeout .call p{font-family:var(--brush);font-weight:700;font-size:30px;line-height:1.5;letter-spacing:.05em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:8px}
+.qr{display:block;margin:40px auto 0;width:268px;padding:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 28px rgba(0,0,0,.12)}
+.qr img{width:240px;height:240px}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:72px;background:var(--mist);color:var(--ink-2);padding:48px var(--gutter) 30px;position:relative;overflow:hidden}
+.site-footer::before{content:"";position:absolute;right:-90px;top:-60px;width:300px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,60,60,.12),transparent);filter:blur(16px)}
+.footer-h{display:flex;align-items:center;gap:12px;margin:32px 0 12px;font-weight:700;font-size:15px;letter-spacing:.35em;color:var(--ink);position:relative}
+.footer-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.hours{display:grid;grid-template-columns:74px 1fr;position:relative}
+.hours>div{padding:11px 0;font-size:16px;line-height:1.5;border-bottom:1px solid var(--line)}
+.hours .d{font-weight:700;color:var(--ink);letter-spacing:.06em}
+.social{display:flex;gap:14px;margin-top:28px;position:relative}
+.social a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);color:var(--ink);background:#fff}
+.social i{width:28px;height:28px;display:block;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.social .i-map{--icon:url("../images/googlemapsicon.svg")}.social .i-fb{--icon:url("../images/facebookicon.svg")}.social .i-mail{--icon:url("../images/emailicon.svg")}
+.copyright{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);text-align:center;letter-spacing:.04em;position:relative}
+
+.news+.site-footer{margin-top:0}
+
+/* ---------- v4：回到原站結構後的補充樣式 ---------- */
+.sec--first{padding-top:48px}
+.sec--food{padding-top:56px}
+.photo--about{margin:44px -4px 0}
+.photo--food{margin:0 -4px 34px}
+.footer-divider{border:0;border-top:1px solid var(--line);margin:0}
+.site-footer{margin-top:0;padding-top:36px}
+.footer-h:first-child{margin-top:0}
+.footer-tel{display:block;font-size:22px;font-weight:500;letter-spacing:.04em;color:var(--ink);min-height:48px;line-height:48px}
+.footer-mail{display:block;font-size:17px;color:var(--ink-2);min-height:48px;line-height:48px;word-break:break-all}
+
+/* ==========================================================================
+   v5：Steven 核准的新增
+   ========================================================================== */
+
+/* ---------- 營業時間：星期｜午間｜晚間 三欄對齊（拿掉全形冒號，以欄位＋間距區隔） ---------- */
+.hours{grid-template-columns:max-content max-content max-content;column-gap:0;font-size:17px}
+.hours>div{padding:14px 0;font-size:17px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.hours .d{display:grid;grid-template-columns:1.15em .9em 1.15em;align-items:baseline;font-weight:700;letter-spacing:0;padding-right:30px;text-align:center}
+.hours .d__w{text-align:center}
+.hours .d__w--mid{grid-column:1 / -1;text-align:center}
+.hours .d__s{text-align:center;font-weight:400;color:var(--ink-2)}
+.hours .t{color:var(--ink)}
+.hours .t1{padding-right:26px}
+
+/* ---------- 電話按鈕（展開選單、外帶自取共用） ---------- */
+.tel-btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 16px;background:var(--red);color:#fff;font-weight:700;font-size:20px;letter-spacing:.08em;line-height:1;font-variant-numeric:tabular-nums}
+.tel-btn .ico-phone{width:22px;height:22px;flex:none}
+
+/* ---------- 展開選單 ---------- */
+.nav-extra{position:relative;z-index:1;padding-top:26px}
+.nav-hours{margin-top:26px}
+.nav-hours__h{display:flex;align-items:center;gap:12px;margin-bottom:4px;font-weight:700;font-size:15px;letter-spacing:.35em;color:var(--ink)}
+.nav-hours__h::after{content:"";flex:1;height:1px;background:var(--line)}
+.nav-logo{display:block;width:118px;margin:28px auto 0}
+
+/* ---------- 頁尾 Logo ---------- */
+.footer-logo{display:block;width:150px;margin:0 auto 34px;position:relative}
+
+/* ---------- 整張菜單／價目圖 + 點擊放大 ---------- */
+.enlarge{margin:30px -8px 0}
+.enlarge__img{display:block}
+.enlarge__img img{width:100%;height:auto;box-shadow:0 0 0 1px var(--line),0 10px 24px rgba(0,0,0,.08)}
+.enlarge__hint{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:48px;padding:0 4px;font-size:15px;letter-spacing:.12em;color:var(--ink-3)}
+.enlarge__hint .ico-zoom{width:17px;height:17px;flex:none}
+.enlarge__hint span{border-bottom:1px solid var(--line);padding-bottom:2px}
+.sheet-whole{margin-top:34px}
+.menu .note,.delivery .price-note{margin-top:0}
+
+/* ---------- Lightbox ---------- */
+.lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(22,22,22,.94)}
+.lightbox-open .lightbox{display:block}
+.lightbox__close{position:absolute;top:12px;right:12px;z-index:2;width:48px;height:48px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;padding:0}
+.lightbox__close svg{width:22px;height:22px}
+.lightbox__stage{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center}
+.lightbox__stage img{display:block;width:100%;height:auto;max-width:100%;max-height:100%;object-fit:contain;margin:auto}
+
+/* ---------- 開頭動畫（原站 loading page） ---------- */
+.splash{position:fixed;inset:0;z-index:200;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.splash__bar{flex:1 1 0;background-size:100% 100%;background-repeat:no-repeat}
+.splash__bar--top{background-image:url("../images/mobile/splash-top.png")}
+.splash__bar--bottom{background-image:url("../images/mobile/splash-bottom.png")}
+.splash img{display:block;flex:none;width:100%;height:auto;object-fit:contain}
+
+/* ==========================================================================
+   v6：Steven 的調整
+   ========================================================================== */
+
+/* 1. 大標題毛筆底線：全站固定寬度、固定相對位置（與字數無關） */
+.sec-title,.page-title{--ul-w:132px;--ul-h:7px;--ul-gap:10px}
+.sec-title{padding-bottom:calc(var(--ul-gap) + var(--ul-h))}
+.sec-title::after{left:0;right:auto;width:var(--ul-w);height:var(--ul-h);bottom:0}
+.page-title::after{width:var(--ul-w);height:var(--ul-h);margin-top:var(--ul-gap)}
+
+/* 2. 置中：文字有字距時，尾端字距會讓內容偏左，用同寬 padding/text-indent 補回 */
+.tel-btn{padding:0 16px 0 16.6px}
+.takeout .call p{text-indent:.05em}
+
+/* 3. 頁尾 Logo：縮成與頁首同高的橫式小標誌，放在版權文字上方當結尾簽名 */
+.nav-logo{width:84px;margin:24px auto 0}
+.footer-logo{width:auto;height:36px;margin:0 auto 14px}
+.copyright{display:flex;flex-direction:column;align-items:center;margin-top:24px;padding-top:24px}
+.copyright span{display:block;text-align:center}
+
+/* 4. 社群圖示：不要白色圓圈，只留圖示；點擊區 ≥48px，等距、置中 */
+.social{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:20px}
+.social a{width:56px;height:56px;border:0;border-radius:0;background:none;display:grid;place-items:center}
+.social i{width:32px;height:32px}
+
+/* 置中行尾的全形標點（、，；）佔半格空白，會讓整行視覺偏左；以負 margin 懸掛，讓文字本身真正置中 */
+.hang{margin-right:-.5em}
+.social .i-fb{margin-left:-2.5px}
+.sec-title::after,.page-title::after{background:linear-gradient(90deg,rgba(38,38,38,.9),rgba(38,38,38,.5) 70%,transparent);clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
+/* 營業時間表撐滿內容寬（與其他區塊左右邊界一致），午間／晚間平均分配 */
+.hours{grid-template-columns:max-content 1fr 1fr;width:100%}
+.hours .t1{padding-right:0}
+
+/* ==========================================================================
+   v7：文字區提案①「暖紙底色」（與 v6/文字區提案.png ① 相同：底色 #F5EFE2、內文 #4A4238）
+   ========================================================================== */
+:root{--paper:#F5EFE2;--paper-ink:#4A4238}
+body{background:var(--paper)}
+.sec--first,.sec--food{background:var(--paper)}
+.news{background:var(--paper)}
+.sec--first .sec-title::before,.sec--food .sec-title::before,.news .sec-title::before{display:none}
+.prose,.history .lead,.delivery .intro,.news__text,.news__text span:first-child,.menu .note{color:var(--paper-ink)}
+
+/* ==========================================================================
+   v7：Steven 選定展開選單「A2 筆」，內容同 menu-variants/common.css + A2.css + brush.css
+   ========================================================================== */
+.nav-panel .wash{display:none}
+.nav-panel{top:var(--header-h);bottom:0;height:auto;box-shadow:none;border-bottom:0;overflow:hidden;padding:0 var(--gutter)}
+.nav-logo{width:60px;margin:26px auto 0}
+.nav-link{font-weight:600}
+.nav-panel{background:#F5EFE2}
+.nav-list{padding-top:14px}
+.nav-list li{border-bottom:1px solid #E3DACA}
+.nav-link{min-height:62px;font-size:26px;letter-spacing:.14em;color:#3A332B;font-family:var(--brush)}
+.nav-extra{padding-top:30px}
+.nav-extra .tel-btn{background:transparent;border:1.5px solid #B5000F;color:#B5000F;min-height:52px;font-size:18px;font-weight:600;letter-spacing:.1em;padding:0 16px 0 calc(16px + .1em)}
+.nav-hours{margin-top:30px}
+.nav-hours__h{color:#3A332B;font-weight:600}
+.nav-hours__h::after{background:#E3DACA}
+.nav-panel .hours .d{color:#3A332B}
+.nav-panel .hours .t{color:#4A4238}
+.nav-panel .hours .d__s{color:#6b6055}
+.nav-panel .hours>div{border-bottom-color:#E3DACA;padding-top:11px;padding-bottom:11px}
+/* A2：選單項目較大、行距較寬，靠左並在每項下方保留原站式的分隔線 */
+.menu-open .nav-panel{display:flex;flex-direction:column;padding-top:18px;padding-bottom:44px}
+.nav-list li{border-bottom-color:var(--line)}
+.nav-link{min-height:78px;font-size:31px;letter-spacing:.18em;font-weight:700;color:var(--ink)}
+.nav-extra{padding-top:40px}
+.nav-hours{margin-top:40px}
+.nav-logo{width:64px;margin:auto auto 0;margin-top:auto}
+.nav-extra .tel-btn{border-width:1px;min-height:54px;font-size:18px}
+.nav-logo{margin-top:36px}
+
+/* 選單項目之間的細灰線 → 改用大標題下方同一條毛筆短線（同一漸層、同一 clip-path、同一顏色）
+   大標題：132×7px（標題字 48px）。選單字 27–31px，等比約 0.6 → 80×4.5px，三個方案、每一項都固定同尺寸，左緣對齊項目左緣 */
+.nav-list li{border-bottom:0}
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;width:80px;height:4.5px;
+  background:linear-gradient(90deg,rgba(38,38,38,.9),rgba(38,38,38,.5) 70%,transparent);
+  clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
+
+/* 選單底部：小 Logo 改為頁尾同一組連結圖示（沿用 .social 樣式），置於原本 Logo 的位置 */
+.nav-extra .social{margin-top:36px}
+.nav-extra .social .i-ig{--icon:url("../images/instagramicon.svg")}
+
+/* index.css 在這個檔之後載入，會蓋掉 body 的字型與 margin。提高特異性把 v7 的設定搶回來。 */
+html body{
+  margin:0 auto;
+  width:390px;
+  max-width:100%;
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.95;
+  color:var(--ink-2);
+  background:var(--paper);
+}
+
+}
