@@ -37,16 +37,12 @@ function Hours() {
   );
 }
 
-function Social({ withInstagram }) {
+function Social() {
   return (
     <div className="social">
       <a href={MAPS} target="_blank" rel="noopener noreferrer" aria-label="Google Maps"><i className="i-map" /></a>
       <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i className="i-fb" /></a>
-      {withInstagram && (
-        <a href="https://www.instagram.com/dongmen_dumpling/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <i className="i-ig" />
-        </a>
-      )}
+      <a href="https://www.instagram.com/dongmen_dumpling/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="i-ig" /></a>
       <a href="mailto:dumpling.tw@gmail.com" aria-label="Email"><i className="i-mail" /></a>
     </div>
   );
@@ -171,7 +167,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
             <div className="nav-hours__h">營業時間</div>
             <Hours />
           </div>
-          <Social withInstagram />
+          <Social />
         </div>
       </div>
 

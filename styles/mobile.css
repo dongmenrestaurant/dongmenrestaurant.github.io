@@ -141,7 +141,7 @@ body.menu-open{overflow:hidden}
 .social{display:flex;gap:14px;margin-top:28px;position:relative}
 .social a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);color:var(--ink);background:#fff}
 .social i{width:28px;height:28px;display:block;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
-.social .i-map{--icon:url("/images/googlemapsicon.svg")}.social .i-fb{--icon:url("/images/facebookicon.svg")}.social .i-mail{--icon:url("/images/emailicon.svg")}
+.social .i-map{--icon:url("/images/googlemapsicon.svg")}.social .i-fb{--icon:url("/images/facebookicon.svg")}.social .i-ig{--icon:url("/images/instagramicon.svg")}.social .i-mail{--icon:url("/images/emailicon.svg")}
 .copyright{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);text-align:center;letter-spacing:.04em;position:relative}
 
 .news+.site-footer{margin-top:0}
@@ -292,7 +292,6 @@ body{background:var(--paper)}
 
 /* 選單底部：小 Logo 改為頁尾同一組連結圖示（沿用 .social 樣式），置於原本 Logo 的位置 */
 .nav-extra .social{margin-top:36px}
-.nav-extra .social .i-ig{--icon:url("/images/instagramicon.svg")}
 
 /* index.css 在這個檔之後載入，會蓋掉 body 的字型與 margin。提高特異性把 v7 的設定搶回來。 */
 html body{
