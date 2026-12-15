@@ -153,7 +153,7 @@ h1,h2,h3,p,figure{margin:0}
 .footer-mail{display:block;font-size:17px;color:var(--paper-ink);line-height:44px}
 .hours{display:grid;grid-template-columns:max-content max-content max-content;font-size:17px}
 .hours>div{padding:14px 0;font-size:17px;line-height:1.5;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.hours .d{display:grid;grid-template-columns:1.15em .9em 1.15em;align-items:baseline;font-weight:700;letter-spacing:0;padding-right:30px;text-align:center;color:var(--ink)}
+.hours .d{display:grid;grid-template-columns:1em 1em 1em;align-items:baseline;font-weight:700;letter-spacing:0;padding-right:30px;text-align:center;color:var(--ink)}
 .hours .d__w,.hours .d__s{text-align:center}
 .hours .d__w--mid{grid-column:1 / -1}
 .hours .d__s{font-weight:400;color:var(--paper-ink)}

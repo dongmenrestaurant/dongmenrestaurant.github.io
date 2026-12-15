@@ -24,13 +24,13 @@ function ZoomIcon() {
 function Hours() {
   return (
     <div className="hours">
-      <div className="d"><span className="d__w">一</span><span className="d__s">-</span><span className="d__w">四</span></div>
+      <div className="d"><span className="d__w">一</span><span className="d__s">～</span><span className="d__w">四</span></div>
       <div className="t t1">11:00--14:00</div>
       <div className="t t2">17:00--20:40</div>
       <div className="d"><span className="d__w d__w--mid">五</span></div>
       <div className="t t1">11:00--14:00</div>
       <div className="t t2">17:00--21:00</div>
-      <div className="d"><span className="d__w">六</span><span className="d__s">-</span><span className="d__w">日</span></div>
+      <div className="d"><span className="d__w">六</span><span className="d__s">～</span><span className="d__w">日</span></div>
       <div className="t t1">11:00--14:30</div>
       <div className="t t2">17:00--21:00</div>
     </div>
