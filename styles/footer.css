@@ -17,6 +17,15 @@
   line-height: 20px;
 }
 
+.footer-item-start {
+  justify-self: start;
+}
+
+.footer-item-end {
+  justify-self: end;
+  text-align: right;
+}
+
 .footer-icon {
   height: 50px;
   width: 50px;
