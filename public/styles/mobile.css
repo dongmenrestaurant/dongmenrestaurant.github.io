@@ -164,7 +164,7 @@ body.menu-open{overflow:hidden}
 /* ---------- 營業時間：星期｜午間｜晚間 三欄對齊（拿掉全形冒號，以欄位＋間距區隔） ---------- */
 .hours{grid-template-columns:max-content max-content max-content;column-gap:0;font-size:17px}
 .hours>div{padding:14px 0;font-size:17px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.hours .d{display:grid;grid-template-columns:1.15em .9em 1.15em;align-items:baseline;font-weight:700;letter-spacing:0;padding-right:30px;text-align:center}
+.hours .d{display:grid;grid-template-columns:1em 1em 1em;align-items:baseline;font-weight:700;letter-spacing:0;padding-right:30px;text-align:center}
 .hours .d__w{text-align:center}
 .hours .d__w--mid{grid-column:1 / -1;text-align:center}
 .hours .d__s{text-align:center;font-weight:400;color:var(--ink-2)}

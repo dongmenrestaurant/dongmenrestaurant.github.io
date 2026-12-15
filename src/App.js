@@ -201,7 +201,7 @@ class App extends React.Component {
   </div>
 
   <div className="row">
-    <span className="day">一 - 四</span>
+    <span className="day">一～四</span>
     <span className="time">：11:00--14:00 17:00--20:40</span>
   </div>
 
@@ -211,7 +211,7 @@ class App extends React.Component {
   </div>
 
   <div className="row">
-    <span className="day">六 - 日</span>
+    <span className="day">六～日</span>
     <span className="time">：11:00--14:30 17:00--21:00</span>
   </div>
 </div>
