@@ -1,9 +1,9 @@
 import React from "react";
+import { CnyNews, DeliveryCny, TakeoutCards } from "./cny";
 
 const MAPS = "https://maps.app.goo.gl/CqFkUW5v8ETERUJT6";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=100064091051137&mibextid=PtKPJ9";
 const INSTAGRAM = "https://www.instagram.com/dongmen_dumpling/";
-const ORDER = "https://qrorder.lcc.com.tw:8083/index.aspx?StoreNumber=289&Mode=line";
 
 const NAV = [
   ["aboutus", "東門歷史"],
@@ -115,6 +115,7 @@ export default function DesktopView({ page, onNavigate, onOpenLightbox, lightbox
 
       {page === "homepage" && (
         <main className="home d-page">
+          <CnyNews />
           <section className="row row--about">
             <div className="row__text">
               <h2 className="sec-title">關於東門</h2>
@@ -131,14 +132,6 @@ export default function DesktopView({ page, onNavigate, onOpenLightbox, lightbox
               <p className="prose indent">我們不斷累積經驗、調整細節，只為讓傳承下來的經典風味能夠穩定呈現。無論是水餃、鍋貼，或是各式家常菜色，皆以新鮮食材與扎實工序製作。誠摯歡迎您走進東門餃子館，細細品嚐我們為您準備的精緻菜單，與我們一同分享這份歷久彌新的好味道。</p>
               <a className="more" href="#menu" onClick={(event) => go(event, "menu")}>了解更多</a>
             </div>
-          </section>
-          <section className="news">
-            <h2 className="sec-title">最新消息</h2>
-            <p className="news__text">
-              <span>外帶自取 QR Code 訂餐服務正式上線</span>
-              <span>即日起可透過外帶自取頁面內 QR Code 連結點餐自取</span>
-              <span>如希望較快取餐，仍可於營業時間來電訂餐，我們很樂意為您協助安排</span>
-            </p>
           </section>
         </main>
       )}
@@ -190,6 +183,7 @@ export default function DesktopView({ page, onNavigate, onOpenLightbox, lightbox
             <h1 className="page-title">宅配資訊</h1>
           </div>
           <div className="page-body wrap">
+            <DeliveryCny />
             <p className="intro">本店提供冷凍餃類、冷凍蔥油餅、火鍋等品項之宅配服務<br />如有訂購需求請來信或來電告知</p>
             <div className="free">* 宅配金額滿＄2200，可享免運費優惠；未滿酌收運費＄250 *</div>
             <div className="sheet-whole">
@@ -208,9 +202,7 @@ export default function DesktopView({ page, onNavigate, onOpenLightbox, lightbox
           </div>
           <div className="page-body wrap">
             <div className="call"><p>若訂單時間較為緊迫，歡迎來電訂餐</p></div>
-            <a className="qr" href={ORDER} target="_blank" rel="noopener noreferrer">
-              <img src="/images/takeout-qrcode.png" alt="外帶自取QRcode" />
-            </a>
+            <TakeoutCards />
           </div>
         </main>
       )}

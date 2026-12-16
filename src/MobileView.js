@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
+import { CnyNews, DeliveryCny, TakeoutCards } from "./cny";
 
 const MAPS = "https://maps.app.goo.gl/CqFkUW5v8ETERUJT6";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=100064091051137&mibextid=PtKPJ9";
-const ORDER = "https://qrorder.lcc.com.tw:8083/index.aspx?StoreNumber=289&Mode=line";
 
 function PhoneIcon() {
   return (
@@ -173,6 +173,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
 
       {page === "homepage" && (
         <main className="m-page">
+          <CnyNews />
           <section className="sec sec--first">
             <h2 className="sec-title">關於東門</h2>
             <p className="prose indent">民國50年的某個傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓得更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有60餘個寒暑，這份從街頭開始累積的滋味，也在時光流轉中，悄悄成為許多人心中難以忘懷的回憶。</p>
@@ -185,14 +186,6 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
             <p className="prose indent">東門餃子館經歷了長久的經營，秉持著專心追求最美味、最道地菜色的信念，始終堅持以最單純的做法，呈現最真實的滋味。從選材、製作到上桌，每一道料理都投注了我們對品質的重視與對顧客的用心，希望讓每一位來到店裡的朋友，都能在熟悉的味道中感受到安心與滿足。</p>
             <p className="prose indent">我們不斷累積經驗、調整細節，只為讓傳承下來的經典風味能夠穩定呈現。無論是水餃、鍋貼，或是各式家常菜色，皆以新鮮食材與扎實工序製作。誠摯歡迎您走進東門餃子館，細細品嚐我們為您準備的精緻菜單，與我們一同分享這份歷久彌新的好味道。</p>
             <a className="more" href="#menu" onClick={(event) => go(event, "menu")}>了解更多</a>
-          </section>
-          <section className="news">
-            <h2 className="sec-title">最新消息</h2>
-            <p className="news__text">
-              <span>外帶自取 QR Code 訂餐服務正式上線</span>
-              <span>即日起可透過外帶自取頁面內 QR Code 連結點餐自取</span>
-              <span>如希望較快取餐，仍可於營業時間來電訂餐，我們很樂意為您協助安排</span>
-            </p>
           </section>
         </main>
       )}
@@ -242,6 +235,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
             <h1 className="page-title">宅配資訊</h1>
           </div>
           <div className="page-body">
+            <DeliveryCny />
             <p className="intro">本店提供冷凍餃類、冷凍蔥油餅<span className="hang">、</span><br />火鍋等品項之宅配服務<br />如有訂購需求請來信或來電告知</p>
             <div className="free">* 宅配金額滿＄2200<span className="hang">，</span><br />可享免運費優惠<span className="hang">；</span><br />未滿酌收運費＄250 *</div>
             <div className="sheet-whole">
@@ -266,9 +260,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
                 <span>(02) 2341-1685</span>
               </a>
             </div>
-            <a className="qr" href={ORDER} target="_blank" rel="noopener noreferrer">
-              <img src="/images/takeout-qrcode.png" alt="外帶自取QRcode" />
-            </a>
+            <TakeoutCards />
           </div>
         </main>
       )}

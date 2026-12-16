@@ -7,6 +7,7 @@
 @import url("contactus.css");
 @import url("mobile.css");
 @import url("desktop.css");
+@import url("cny.css");
 
 * {
   box-sizing: border-box;
