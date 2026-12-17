@@ -67,7 +67,7 @@ export function segmentJa(text) {
   return chunks.map(lockChunk).join("\u200b");
 }
 
-const KO_BREAK_BEFORE = ["찜만두", "군만두", "냉동만두", "양배추", "삼겹살", "훠궈"];
+const KO_BREAK_BEFORE = ["찐만두", "군만두", "냉동만두", "양배추", "삼겹살", "훠궈"];
 
 export function segmentKo(text) {
   const chunks = splitBefore(String(text), KO_BREAK_BEFORE);
