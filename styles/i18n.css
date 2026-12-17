@@ -113,5 +113,7 @@ html[lang="ko"] .card-btn{
 @media (min-width:769px){
   .news--top .news__text>span.news__flow{display:block;white-space:normal}
   .news--top .news__text>span.news__flow:first-child{font-weight:700;margin-bottom:8px}
+  html[lang="ja"] .news--top .news__text>span.news__flow,
+  html[lang="ko"] .news--top .news__text>span.news__flow{word-break:keep-all;line-break:strict}
   .lang-switch a{font-size:13px}
 }
