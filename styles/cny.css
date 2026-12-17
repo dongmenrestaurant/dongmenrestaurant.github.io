@@ -16,16 +16,18 @@
 .cny-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,0,19,.35);border-radius:3px;pointer-events:none}
 
 .news--top{margin-top:0}
-.news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.news-carousel{width:100%}
 .news-item{background:#fff;border:1px solid #E3DACA;border-radius:6px}
-.news-item--cny{padding:0;border:0;background:transparent;box-shadow:none}
-.cny-news__links{display:flex;gap:12px}
-.news-cta{flex:1 1 0;min-height:56px;font-size:20px}
 .news-item--orig{padding:16px 18px}
+.news--top .news-item,.news--top .news__text,.news--top .news__text span{text-align:center}
+.cny-news__links{display:flex;gap:12px;margin-top:18px}
+.news-cta{flex:1 1 0;min-height:56px;font-size:20px}
 .news-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
-.news-dots span{width:9px;height:9px;border-radius:50%;background:#CFC6B6}
-.news-dots span.is-on{background:var(--red);width:24px;border-radius:5px}
-.news:not(:has(.cny-news)) .news-dots span:last-child{display:none}
+.news-dots button{display:block;width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#CFC6B6;cursor:pointer}
+.news-dots button.is-on{background:var(--red);width:24px;border-radius:5px}
+.news:not(:has(.cny-news)) .news-dots button:last-child{display:none}
+.takeout-cards .qr{width:220px;height:220px;flex:none}
+.takeout-cards .qr img{width:220px;height:220px;max-width:220px;object-fit:contain}
 
 .delivery .page-body:has(.cny-delivery){display:flex;flex-direction:column}
 .delivery .page-body:has(.cny-delivery)>.cny-delivery{order:1}
@@ -54,7 +56,7 @@
   .delivery-cta{width:100%;min-height:64px;font-size:23px}
   .delivery .page-body:has(.cny-delivery)>.free{width:100%;margin-top:18px}
   .delivery .page-body:has(.cny-delivery)>.intro{margin-top:34px}
-  .qr-card .qr img{width:220px;height:220px}
+  .cny-news .cny-br{display:block}
   .news--top{padding:32px var(--gutter) 36px;background:linear-gradient(180deg,#EFE6D4,var(--paper));border-bottom:1px solid #E3DACA}
   .news--top .sec-title{font-size:40px;margin-bottom:22px}
   .news--top + .sec--first{padding-top:44px}
@@ -69,11 +71,11 @@
   .delivery .page-body:has(.cny-delivery)>.intro{margin-top:44px}
   .takeout-cards{flex-direction:row;justify-content:center;align-items:stretch;gap:40px;margin-top:48px;margin-bottom:24px}
   .order-card{width:440px;max-width:440px;padding:28px 32px 28px}
+  .takeout-cards .qr,.takeout-cards .qr img{width:300px;height:300px;max-width:300px}
   .qr-card .card-btn{min-height:60px;font-size:22px}
+  .news-carousel{width:min(880px,100%);margin:0 auto}
   .news--top{margin-top:0;padding:56px var(--pad) 60px;background:linear-gradient(180deg,#EFE6D4,var(--paper));border-bottom:1px solid #E3DACA}
   .news--top .sec-title{margin-bottom:30px}
-  .news-list{width:min(880px,100%);margin:0 auto}
-  .news-item--cny{padding:0}
   .cny-news__links{gap:20px;justify-content:center}
   .news-cta{flex:0 0 340px;min-height:64px;font-size:23px}
   .news-item--orig{padding:20px 26px}
