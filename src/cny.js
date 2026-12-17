@@ -31,9 +31,9 @@ export function TakeoutCards() {
         <span className="qr"><img src="/images/takeout-qrcode.png" alt="外帶自取QRcode" /></span>
         <span className="btn-primary card-btn"><span>點我線上點餐</span><span className="chev" aria-hidden="true">›</span></span>
       </a>
-      <a className="order-card cny-card cny-pickup" href={PICKUP_URL} target="_blank" rel="noopener noreferrer">
-        <span className="cny-card__title">春節限定・<br />除夕自取預訂</span>
-        <span className="btn-primary card-btn"><span>春節限定・除夕自取預訂</span><ArrowIcon /></span>
+      <a className="order-card qr-card cny-card cny-pickup" href={PICKUP_URL} target="_blank" rel="noopener noreferrer">
+        <span className="qr"><img src="/images/cny-pickup-qr.png" alt="除夕自取預訂 QR Code" /></span>
+        <span className="btn-primary card-btn"><span>點我除夕自取預訂</span><span className="chev" aria-hidden="true">›</span></span>
       </a>
     </div>
   );

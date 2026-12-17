@@ -12,16 +12,13 @@
 .order-card .card-btn{width:100%;margin-top:20px}
 .qr-card .card-btn{min-height:56px;font-size:20px}
 .qr-card .card-btn .chev{font-size:26px;line-height:1;margin-top:-2px;margin-left:-.12em}
-.cny-card{position:relative;justify-content:center;background:#FFFDF8;box-shadow:0 0 0 2px var(--red),0 12px 28px rgba(230,0,19,.12);padding:40px 20px 24px;min-height:300px}
+.cny-card{position:relative;background:#fff;box-shadow:0 0 0 2px var(--red),0 12px 28px rgba(230,0,19,.12)}
 .cny-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,0,19,.35);border-radius:3px;pointer-events:none}
-.cny-card__title{position:relative;font-family:var(--brush);font-weight:700;font-size:30px;line-height:1.45;letter-spacing:.08em;color:var(--ink);text-align:center;text-wrap:balance}
-.cny-card__title::after{content:"";display:block;width:80px;height:4.5px;margin:14px auto 0;background:linear-gradient(90deg,rgba(230,0,19,.9),rgba(230,0,19,.5) 70%,transparent);clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
-.cny-card .card-btn{position:relative;min-height:56px;font-size:18px;margin-top:28px}
 
 .news--top{margin-top:0}
 .news-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .news-item{background:#fff;border:1px solid #E3DACA;border-radius:6px}
-.news-item--cny{padding:16px;border-color:rgba(230,0,19,.45);box-shadow:inset 4px 0 0 var(--red)}
+.news-item--cny{padding:0;border:0;background:transparent;box-shadow:none}
 .cny-news__links{display:flex;gap:12px}
 .news-cta{flex:1 1 0;min-height:56px;font-size:20px}
 .news-item--orig{padding:16px 18px}
@@ -73,13 +70,10 @@
   .takeout-cards{flex-direction:row;justify-content:center;align-items:stretch;gap:40px;margin-top:48px;margin-bottom:24px}
   .order-card{width:440px;max-width:440px;padding:28px 32px 28px}
   .qr-card .card-btn{min-height:60px;font-size:22px}
-  .cny-card{justify-content:flex-start;padding:44px 32px 32px}
-  .cny-card__title{font-size:36px}
-  .cny-card .card-btn{min-height:60px;margin-top:auto;font-size:21px}
   .news--top{margin-top:0;padding:56px var(--pad) 60px;background:linear-gradient(180deg,#EFE6D4,var(--paper));border-bottom:1px solid #E3DACA}
   .news--top .sec-title{margin-bottom:30px}
   .news-list{width:min(880px,100%);margin:0 auto}
-  .news-item--cny{padding:22px 26px}
+  .news-item--cny{padding:0}
   .cny-news__links{gap:20px;justify-content:center}
   .news-cta{flex:0 0 340px;min-height:64px;font-size:23px}
   .news-item--orig{padding:20px 26px}
