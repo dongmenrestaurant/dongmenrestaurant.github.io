@@ -58,7 +58,7 @@ delivery.colSpec,規格,Unit,規格,규격
 delivery.colPrice,金額,Price,金額,금액
 delivery.per20,每20粒,per 20 pcs,20個,20개
 delivery.perPiece,每粒,per piece,1個,1개
-delivery.perSlice,每片,per piece,1枚,1장
+delivery.perSlice,每片,per slice,1枚,1장
 delivery.sizeS,小,S,小,소
 delivery.sizeM,中,M,中,중
 delivery.sizeL,大,L,大,대

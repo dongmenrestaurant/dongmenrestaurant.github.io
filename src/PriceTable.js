@@ -1,6 +1,6 @@
 import React from "react";
 import dishes from "./i18n/dishes.json";
-import { getLang, segmentJa, t } from "./i18n";
+import { getLang, segmentJa, segmentKo, t } from "./i18n";
 
 const byZh = Object.fromEntries(dishes.map((dish) => [dish.zh, dish]));
 
@@ -51,11 +51,17 @@ function ItemName({ text }) {
     return text.replaceAll("Hot Pot", "Hot\u00A0Pot").replaceAll("Pot Stickers", "Pot\u00A0Stickers");
   }
   if (lang === "ja") return segmentJa(text);
+  if (lang === "ko") return segmentKo(text);
   return text;
 }
 
 function money(amount) {
-  return "$" + amount;
+  return (
+    <span className="pt-amt">
+      <span className="pt-sym">$</span>
+      <span className="pt-num">{amount}</span>
+    </span>
+  );
 }
 
 function Head() {
@@ -88,7 +94,7 @@ export default function PriceTable() {
                 <tr key={zh}>
                   <th scope="row"><ItemName text={sheetName(zh)} /></th>
                   <td className="pt-spec">{t("delivery." + unit)}</td>
-                  <td className="pt-price"><span className="pt-amt">{money(price)}</span></td>
+                  <td className="pt-price">{money(price)}</td>
                 </tr>
               ))}
             </tbody>
@@ -109,14 +115,14 @@ export default function PriceTable() {
                   <tr key={key + size} className={index === 0 ? "pt-group-start" : undefined}>
                     {index === 0 ? <th scope="rowgroup" rowSpan={3}><ItemName text={sheetName(key)} /></th> : null}
                     <td className="pt-spec pt-size">{t("delivery." + size)}</td>
-                    <td className="pt-price"><span className="pt-amt">{money(price)}</span></td>
+                    <td className="pt-price">{money(price)}</td>
                   </tr>
                 ))
               )}
               <tr className="pt-group-start">
                 <th scope="row"><ItemName text={sheetName("冷凍蔥油餅")} /></th>
                 <td className="pt-spec">{t("delivery.perSlice")}</td>
-                <td className="pt-price"><span className="pt-amt">{money(55)}</span></td>
+                <td className="pt-price">{money(55)}</td>
               </tr>
             </tbody>
           </table>
