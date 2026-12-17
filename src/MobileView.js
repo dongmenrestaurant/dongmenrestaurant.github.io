@@ -142,19 +142,21 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
         <a className="brand" href="#home" aria-label={t("aria.home")} onClick={(event) => go(event, "homepage")}>
           <img src="/images/logo/logo-horizontal.svg" alt={t("footer.logoAlt")} />
         </a>
-        <button
-          type="button"
-          className="burger"
-          aria-label={menuOpen ? t("aria.menuClose") : t("aria.menu")}
-          aria-expanded={menuOpen}
-          onClick={onToggleMenu}
-        >
-          <span /><span /><span />
-        </button>
+        <div className="header-tools">
+          <LangSwitch />
+          <button
+            type="button"
+            className="burger"
+            aria-label={menuOpen ? t("aria.menuClose") : t("aria.menu")}
+            aria-expanded={menuOpen}
+            onClick={onToggleMenu}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </header>
       <div className="nav-panel" role="dialog" aria-label={t("aria.nav")}>
         <div className="wash w1" /><div className="wash w2" />
-        <LangSwitch variant="menu" />
         <ul className="nav-list">
           {NAV.map(([id, label]) => (
             <li key={id}>
