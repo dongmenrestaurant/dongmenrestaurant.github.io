@@ -127,11 +127,12 @@ export function applyHead() {
   const lang = getLang();
   const htmlLang = { zh: "zh-Hant-TW", en: "en", ja: "ja", ko: "ko" }[lang];
   document.documentElement.lang = htmlLang;
-  document.title = t("meta.title");
+  const title = lookup(DICTS[lang], "meta.title") || lookup(DICTS.zh, "meta.title");
+  document.title = title;
   const description = document.querySelector('meta[name="description"]');
   if (description) description.setAttribute("content", t("meta.description"));
   const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute("content", t("meta.title"));
+  if (ogTitle) ogTitle.setAttribute("content", title);
   const ogDescription = document.querySelector('meta[property="og:description"]');
   if (ogDescription) ogDescription.setAttribute("content", t("meta.description"));
 }
