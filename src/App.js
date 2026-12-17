@@ -386,7 +386,7 @@ class App extends React.Component {
 
     const deliveryInfoBody = (
       <div className="deliveryinfo-body">
-        <img className="deliveryinfo-image" src="/images/deliveryinfobanner.jpg"/>
+        <img className="deliveryinfo-image" src="/images/deliveryinfobanner_r2.jpg"/>
         <div className="deliveryinfo-description">
           <div className="deliveryinfo-title">
             外送資訊

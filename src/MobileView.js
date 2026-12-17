@@ -244,7 +244,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
       {page === "deliveryinfo" && (
         <main className="delivery m-page">
           <div className="page-top">
-            <div className="page-banner"><img src="/images/deliveryinfobanner.jpg" alt="" style={{ objectPosition: "50% 50%" }} /></div>
+            <div className="page-banner"><img src="/images/deliveryinfobanner_r2.jpg" alt="" style={{ objectPosition: "50% 50%" }} /></div>
             <h1 className="page-title">{t("delivery.title")}</h1>
           </div>
           <div className="page-body">
