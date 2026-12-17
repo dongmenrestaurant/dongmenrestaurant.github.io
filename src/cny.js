@@ -18,6 +18,12 @@ export const DELIVERY_URL = "https://dongmen-shop.web.app/?type=delivery";
 export const PICKUP_URL = "https://dongmen-shop.web.app/?type=pickup";
 const ORDER_URL = "https://qrorder.lcc.com.tw:8083/index.aspx?StoreNumber=289&Mode=line";
 
+function shopLink(url) {
+  const lang = getLang();
+  if (lang === "zh") return url;
+  return url + "&lang=" + lang;
+}
+
 function ArrowIcon() {
   return (
     <svg className="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -31,7 +37,7 @@ export function DeliveryCny() {
     <div className="cny-delivery delivery-entry">
       <div className="cny-label"><span>{t("delivery.cnyLabel")}</span></div>
       {getLang() === "en" ? <p className="cny-ship">{t("delivery.shipDates")}</p> : null}
-      <a className="btn-primary delivery-cta" href={DELIVERY_URL} target="_blank" rel="noopener noreferrer">
+      <a className="btn-primary delivery-cta" href={shopLink(DELIVERY_URL)} target="_blank" rel="noopener noreferrer">
         <span>{t("delivery.cta")}</span>
         <ArrowIcon />
       </a>
@@ -46,7 +52,7 @@ export function TakeoutCards() {
         <span className="qr"><img src="/images/takeout-qrcode.png" alt={t("takeout.qrAlt")} /></span>
         <span className="btn-primary card-btn"><span>{t("takeout.order")}</span><span className="chev" aria-hidden="true">›</span></span>
       </a>
-      <a className="order-card qr-card cny-card cny-pickup" href={PICKUP_URL} target="_blank" rel="noopener noreferrer">
+      <a className="order-card qr-card cny-card cny-pickup" href={shopLink(PICKUP_URL)} target="_blank" rel="noopener noreferrer">
         <span className="qr"><img src="/images/cny-pickup-qr.png" alt={t("takeout.pickupAlt")} /></span>
         <span className="btn-primary card-btn"><span>{t("takeout.pickupBtn")}</span><span className="chev" aria-hidden="true">›</span></span>
       </a>
@@ -111,11 +117,11 @@ export function CnyNews() {
               )}
             </p>
             <div className="news-card__actions">
-              <a className="btn-primary news-cta" href={DELIVERY_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn-primary news-cta" href={shopLink(DELIVERY_URL)} target="_blank" rel="noopener noreferrer">
                 <span>{t("news.btnDelivery")}</span>
                 <ArrowIcon />
               </a>
-              <a className="btn-primary news-cta" href={PICKUP_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn-primary news-cta" href={shopLink(PICKUP_URL)} target="_blank" rel="noopener noreferrer">
                 <span>{t("news.btnPickup")}</span>
                 <ArrowIcon />
               </a>
