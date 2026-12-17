@@ -5,7 +5,11 @@ function glue(text) {
   return String(text)
     .replaceAll("QR Code", "QR\u00A0Code")
     .replaceAll("New Year's", "New\u00A0Year's")
-    .replaceAll("New Year", "New\u00A0Year");
+    .replaceAll("New Year", "New\u00A0Year")
+    .replaceAll("제야 당일", "제야\u00A0당일")
+    .replaceAll("배송비 ＄250", "배송비\u00A0＄250")
+    .replaceAll("＄2200 이상", "＄2200\u00A0이상")
+    .replaceAll("送料＄", "送料\u2060＄");
 }
 
 export const DELIVERY_URL = "https://dongmen-shop.web.app/?type=delivery";

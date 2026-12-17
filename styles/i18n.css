@@ -1,4 +1,11 @@
 @font-face{
+  font-family:"Noto Sans";
+  src:url("../fonts/NotoSans-subset.woff2") format("woff2");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
   font-family:"Noto Sans JP";
   src:url("../fonts/NotoSansJP-subset.woff2") format("woff2");
   font-weight:400 700;
@@ -12,9 +19,33 @@
   font-style:normal;
   font-display:swap;
 }
-body{
-  font-family:"Noto Sans TC","Noto Sans JP","Noto Sans KR","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+@font-face{
+  font-family:"Noto Serif";
+  src:url("../fonts/NotoSerif-subset.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
 }
+@font-face{
+  font-family:"Noto Serif JP";
+  src:url("../fonts/NotoSerifJP-subset.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Noto Serif KR";
+  src:url("../fonts/NotoSerifKR-subset.woff2") format("woff2");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+body{
+  font-family:"Noto Sans TC","Noto Sans JP","Noto Sans KR","Noto Sans","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+html[lang="en"] body{font-family:"Noto Sans","Noto Sans TC",sans-serif}
+html[lang="ja"] body{font-family:"Noto Sans JP","Noto Sans TC","Noto Sans",sans-serif}
+html[lang="ko"] body{font-family:"Noto Sans KR","Noto Sans TC","Noto Sans",sans-serif;word-break:keep-all;line-break:strict}
 
 .header-spacer{display:flex;justify-content:flex-end;align-items:center;min-width:0}
 .lang-switch{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 12px;position:relative;z-index:2}
@@ -53,6 +84,14 @@ html[lang="en"] .page-title,
 html[lang="en"] .footer-h,
 html[lang="en"] .cny-label,
 html[lang="en"] .more,
+html[lang="en"] .takeout .call p,
+html[lang="en"] .news--top .news__text>span.news__flow:first-child,
+html[lang="en"] .btn-primary,
+html[lang="en"] .card-btn{
+  font-family:"Noto Serif","GenYoMin",serif;
+  letter-spacing:.01em;
+  text-indent:0;
+}
 html[lang="ja"] .nav__a,
 html[lang="ja"] .nav-link,
 html[lang="ja"] .sec-title,
@@ -60,14 +99,26 @@ html[lang="ja"] .page-title,
 html[lang="ja"] .footer-h,
 html[lang="ja"] .cny-label,
 html[lang="ja"] .more,
+html[lang="ja"] .takeout .call p,
+html[lang="ja"] .news--top .news__text>span.news__flow:first-child,
+html[lang="ja"] .btn-primary,
+html[lang="ja"] .card-btn{
+  font-family:"Noto Serif JP","Noto Serif","GenYoMin",serif;
+  letter-spacing:.04em;
+  text-indent:0;
+}
 html[lang="ko"] .nav__a,
 html[lang="ko"] .nav-link,
 html[lang="ko"] .sec-title,
 html[lang="ko"] .page-title,
 html[lang="ko"] .footer-h,
 html[lang="ko"] .cny-label,
-html[lang="ko"] .more{
-  font-family:"Noto Sans TC","Noto Sans JP","Noto Sans KR","PingFang TC","Microsoft JhengHei",sans-serif;
+html[lang="ko"] .more,
+html[lang="ko"] .takeout .call p,
+html[lang="ko"] .news--top .news__text>span.news__flow:first-child,
+html[lang="ko"] .btn-primary,
+html[lang="ko"] .card-btn{
+  font-family:"Noto Serif KR","Noto Serif","GenYoMin",serif;
   letter-spacing:.02em;
   text-indent:0;
 }
@@ -99,7 +150,9 @@ html[lang="ko"] .card-btn{
   }
   .news--top .cny-news .news__text>span.news__flow:first-child,
   .news--top .news__text>span.news__flow:first-child{font-size:17px;font-weight:700;margin-bottom:6px}
-  html[lang="en"] .news--top .news__text>span.news__flow{text-wrap:balance}
+  html[lang="en"] .news--top .news__text>span.news__flow,
+  html[lang="ja"] .news--top .news__text>span.news__flow,
+  html[lang="ko"] .news--top .news__text>span.news__flow{text-wrap:balance}
   html[lang="ja"] .news--top .news__text>span.news__flow,
   html[lang="ko"] .news--top .news__text>span.news__flow{word-break:keep-all;line-break:strict}
   html[lang="en"] .news-card__actions,
@@ -113,6 +166,9 @@ html[lang="ko"] .card-btn{
 @media (min-width:769px){
   .news--top .news__text>span.news__flow{display:block;white-space:normal}
   .news--top .news__text>span.news__flow:first-child{font-weight:700;margin-bottom:8px}
+  html[lang="en"] .news--top .news__text>span.news__flow,
+  html[lang="ja"] .news--top .news__text>span.news__flow,
+  html[lang="ko"] .news--top .news__text>span.news__flow{text-wrap:balance;overflow-wrap:normal}
   html[lang="ja"] .news--top .news__text>span.news__flow,
   html[lang="ko"] .news--top .news__text>span.news__flow{word-break:keep-all;line-break:strict}
   .lang-switch a{font-size:13px}
