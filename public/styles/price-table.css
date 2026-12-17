@@ -38,7 +38,8 @@
 :lang(ja) .pt tbody th{word-break:keep-all;line-break:strict}
 .pt tbody td{font-size:18px;font-weight:400}
 .pt tbody .pt-spec{color:var(--pt-spec);letter-spacing:.04em;border-left:1px solid var(--pt-line-col)}
-.pt tbody .pt-price{text-align:right;padding-right:28px;font-weight:500;font-variant-numeric:tabular-nums}
+.pt tbody .pt-price{text-align:center;padding-left:8px;padding-right:8px;font-weight:500}
+.pt-amt{display:inline-block;width:6ch;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .pt tbody tr:last-child>*{border-bottom:0}
 
 .pt--sets tbody th[rowspan]{border-bottom:1px solid var(--pt-line-group)}
@@ -56,21 +57,22 @@
 @media (max-width:1023px){
   .pt-grid{gap:20px}
   .pt th,.pt td{padding-left:10px;padding-right:10px}
-  .pt tbody .pt-price{padding-right:16px}
+  .pt tbody .pt-price{padding-left:8px;padding-right:8px}
   .pt thead th{letter-spacing:.16em;text-indent:.16em}
   :lang(en) .pt thead th{letter-spacing:.04em;text-indent:.04em}
 }
 @media (max-width:768px){
   .pt-wrap{margin:30px 0 0;width:100%}
   .pt-grid{grid-template-columns:1fr;gap:20px}
-  .pt col.c-item,.pt--sets col.c-item{width:52%}
-  .pt col.c-spec,.pt--sets col.c-spec{width:22%}
-  .pt col.c-price,.pt--sets col.c-price{width:26%}
-  .pt th,.pt td{padding:11px 8px;line-height:1.45}
+  .pt col.c-item,.pt--sets col.c-item{width:60%}
+  .pt col.c-spec,.pt--sets col.c-spec{width:18%}
+  .pt col.c-price,.pt--sets col.c-price{width:22%}
+  .pt th,.pt td{padding:8px 4px;line-height:1.45}
+  .pt tbody th{word-break:keep-all;overflow-wrap:normal;line-break:strict}
   .pt thead th{font-size:16px;letter-spacing:.2em;text-indent:.2em;padding:12px 6px}
   .pt tbody th{font-size:16px}
   .pt tbody td{font-size:16px}
-  .pt tbody .pt-price{padding-right:14px}
+  .pt tbody .pt-price{padding-left:4px;padding-right:4px}
   .pt-card{border-radius:6px}
   .pt-note{margin-top:12px}
 }

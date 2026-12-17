@@ -607,5 +607,103 @@
     "en": "Stir Fried Sweet Potato Leaf",
     "ja": "サツマイモの葉炒め",
     "ko": "고구마잎볶음"
+  },
+  {
+    "zh": "冷凍豬肉水餃",
+    "spec": "",
+    "en": "Frozen Pork Dumplings",
+    "ja": "冷凍豚肉入り水餃子",
+    "ko": "돼지고기냉동만두"
+  },
+  {
+    "zh": "冷凍韭菜鮮肉水餃",
+    "spec": "",
+    "en": "Frozen Pork & Leek Dumplings",
+    "ja": "冷凍豚肉ニラ入り水餃子",
+    "ko": "돼지고기부추냉동만두"
+  },
+  {
+    "zh": "冷凍牛肉水餃",
+    "spec": "",
+    "en": "Frozen Beef Dumplings",
+    "ja": "冷凍牛肉入り水餃子",
+    "ko": "소고기냉동만두"
+  },
+  {
+    "zh": "冷凍豬肉蒸餃",
+    "spec": "",
+    "en": "Steamed Pork Dumplings",
+    "ja": "豚肉入り蒸し餃子",
+    "ko": "돼지고기찜만두"
+  },
+  {
+    "zh": "冷凍牛肉蒸餃",
+    "spec": "",
+    "en": "Steamed Beef Dumplings",
+    "ja": "牛肉入り蒸し餃子",
+    "ko": "소고기찜만두"
+  },
+  {
+    "zh": "冷凍花素蒸餃",
+    "spec": "",
+    "en": "Steamed Vegetable Dumplings",
+    "ja": "野菜入り蒸し餃子",
+    "ko": "야채찜만두"
+  },
+  {
+    "zh": "冷凍鮮蝦蒸餃",
+    "spec": "",
+    "en": "Steamed Shrimp Dumplings",
+    "ja": "海老入り蒸し餃子",
+    "ko": "새우찜만두"
+  },
+  {
+    "zh": "冷凍豬肉鍋貼",
+    "spec": "",
+    "en": "Pork Pot Stickers",
+    "ja": "豚肉入り焼き餃子",
+    "ko": "돼지고기군만두"
+  },
+  {
+    "zh": "冷凍牛肉鍋貼",
+    "spec": "",
+    "en": "Beef Pot Stickers",
+    "ja": "牛肉入り焼き餃子",
+    "ko": "소고기군만두"
+  },
+  {
+    "zh": "冷凍花素鍋貼",
+    "spec": "",
+    "en": "Vegetable Pot Stickers",
+    "ja": "野菜入り焼き餃子",
+    "ko": "야채군만두"
+  },
+  {
+    "zh": "酸菜白肉鍋",
+    "spec": "",
+    "en": "Pickled Cabbage & Pork Hot Pot",
+    "ja": "中国東北の白菜漬物・豚肉入り鍋",
+    "ko": "동북소금에절인양배추삼겹살훠궈"
+  },
+  {
+    "zh": "羊肉火鍋（紅燒）",
+    "spec": "",
+    "en": "Braised Mutton Hot Pot",
+    "ja": "羊肉の醤油煮込み鍋",
+    "ko": "양고기훠궈"
+  },
+  {
+    "zh": "牛肉火鍋（紅燒）",
+    "spec": "",
+    "en": "Braised Beef Hot Pot",
+    "ja": "牛肉の醤油煮込み鍋",
+    "ko": "소고기훠궈"
+  },
+  {
+    "zh": "冷凍蔥油餅",
+    "spec": "",
+    "en": "Scallion Pancake",
+    "ja": "ネギ入り焼き餅",
+    "ko": "총요우빙"
   }
 ]

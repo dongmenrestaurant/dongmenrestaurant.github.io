@@ -1,63 +1,57 @@
 import React from "react";
 import dishes from "./i18n/dishes.json";
-import { getLang, t } from "./i18n";
+import { getLang, segmentJa, t } from "./i18n";
 
 const byZh = Object.fromEntries(dishes.map((dish) => [dish.zh, dish]));
 
 const DUMPLINGS = [
-  ["豬肉水餃", "per20", 200],
-  ["韭菜鮮肉水餃", "per20", 200],
-  ["牛肉水餃", "per20", 220],
-  ["豬肉蒸餃", "perPiece", 19],
-  ["牛肉蒸餃", "perPiece", 20],
-  ["花素蒸餃", "perPiece", 20],
-  ["鮮蝦蒸餃", "perPiece", 24],
-  ["豬肉鍋貼", "perPiece", 21],
-  ["牛肉鍋貼", "perPiece", 22],
-  ["花素鍋貼", "perPiece", 22],
+  ["冷凍豬肉水餃", "per20", 200],
+  ["冷凍韭菜鮮肉水餃", "per20", 200],
+  ["冷凍牛肉水餃", "per20", 220],
+  ["冷凍豬肉蒸餃", "perPiece", 19],
+  ["冷凍牛肉蒸餃", "perPiece", 20],
+  ["冷凍花素蒸餃", "perPiece", 20],
+  ["冷凍鮮蝦蒸餃", "perPiece", 24],
+  ["冷凍豬肉鍋貼", "perPiece", 21],
+  ["冷凍牛肉鍋貼", "perPiece", 22],
+  ["冷凍花素鍋貼", "perPiece", 22],
 ];
 
 const HOTPOTS = [
-  ["hotpotPickle", [[1300, "sizeS"], [1750, "sizeM"], [2600, "sizeL"]]],
-  ["hotpotLamb", [[1700, "sizeS"], [2100, "sizeM"], [2850, "sizeL"]]],
-  ["hotpotBeef", [[1700, "sizeS"], [2100, "sizeM"], [2850, "sizeL"]]],
+  ["酸菜白肉鍋", [[1300, "sizeS"], [1750, "sizeM"], [2600, "sizeL"]]],
+  ["羊肉火鍋（紅燒）", [[1700, "sizeS"], [2100, "sizeM"], [2850, "sizeL"]]],
+  ["牛肉火鍋（紅燒）", [[1700, "sizeS"], [2100, "sizeM"], [2850, "sizeL"]]],
 ];
 
-function frozenName(zh) {
+const FROZEN_PREFIX = new Set([
+  "冷凍豬肉蒸餃",
+  "冷凍牛肉蒸餃",
+  "冷凍花素蒸餃",
+  "冷凍鮮蝦蒸餃",
+  "冷凍豬肉鍋貼",
+  "冷凍牛肉鍋貼",
+  "冷凍花素鍋貼",
+  "冷凍蔥油餅",
+]);
+
+function sheetName(zh) {
   const dish = byZh[zh];
   const lang = getLang();
-  if (!dish || lang === "zh") return "冷凍" + zh;
-  if (lang === "en") return "Frozen " + dish.en;
-  if (lang === "ja") return "冷凍" + dish.ja;
-  return "냉동 " + dish.ko;
+  if (!dish || lang === "zh") return zh;
+  const name = dish[lang];
+  if (!FROZEN_PREFIX.has(zh)) return name;
+  if (lang === "en") return "Frozen " + name;
+  if (lang === "ja") return "冷凍" + name;
+  return "냉동" + name;
 }
-
-const JA_SUFFIXES = ["水餃子", "蒸し餃子", "焼き餃子", "焼き餅", "火鍋"];
 
 function ItemName({ text }) {
   const lang = getLang();
   if (lang === "en") {
     return text.replaceAll("Hot Pot", "Hot\u00A0Pot").replaceAll("Pot Stickers", "Pot\u00A0Stickers");
   }
-  if (lang !== "ja") return text;
-  const bits = [];
-  let rest = text;
-  if (rest.startsWith("冷凍")) {
-    bits.push("冷凍");
-    rest = rest.slice(2);
-  }
-  const suffix = JA_SUFFIXES.find((item) => rest.endsWith(item) && rest.length > item.length);
-  if (suffix) {
-    bits.push(rest.slice(0, -suffix.length), suffix);
-  } else if (rest) {
-    bits.push(rest);
-  }
-  return bits.map((bit, index) => (
-    <React.Fragment key={bit + index}>
-      {index > 0 ? <wbr /> : null}
-      {bit}
-    </React.Fragment>
-  ));
+  if (lang === "ja") return segmentJa(text);
+  return text;
 }
 
 function money(amount) {
@@ -92,9 +86,9 @@ export default function PriceTable() {
             <tbody>
               {DUMPLINGS.map(([zh, unit, price]) => (
                 <tr key={zh}>
-                  <th scope="row"><ItemName text={frozenName(zh)} /></th>
+                  <th scope="row"><ItemName text={sheetName(zh)} /></th>
                   <td className="pt-spec">{t("delivery." + unit)}</td>
-                  <td className="pt-price">{money(price)}</td>
+                  <td className="pt-price"><span className="pt-amt">{money(price)}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -113,16 +107,16 @@ export default function PriceTable() {
               {HOTPOTS.map(([key, sizes]) =>
                 sizes.map(([price, size], index) => (
                   <tr key={key + size} className={index === 0 ? "pt-group-start" : undefined}>
-                    {index === 0 ? <th scope="rowgroup" rowSpan={3}><ItemName text={t("delivery." + key)} /></th> : null}
+                    {index === 0 ? <th scope="rowgroup" rowSpan={3}><ItemName text={sheetName(key)} /></th> : null}
                     <td className="pt-spec pt-size">{t("delivery." + size)}</td>
-                    <td className="pt-price">{money(price)}</td>
+                    <td className="pt-price"><span className="pt-amt">{money(price)}</span></td>
                   </tr>
                 ))
               )}
               <tr className="pt-group-start">
-                <th scope="row"><ItemName text={frozenName("蔥油餅")} /></th>
+                <th scope="row"><ItemName text={sheetName("冷凍蔥油餅")} /></th>
                 <td className="pt-spec">{t("delivery.perSlice")}</td>
-                <td className="pt-price">{money(55)}</td>
+                <td className="pt-price"><span className="pt-amt">{money(55)}</span></td>
               </tr>
             </tbody>
           </table>

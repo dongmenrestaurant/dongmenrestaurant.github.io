@@ -35,14 +35,14 @@ function Hours() {
   return (
     <div className="hours">
       <Day>{t("hours.monThu")}</Day>
-      <div className="t t1">11:00--14:00</div>
-      <div className="t t2">17:00--20:40</div>
+      <div className="t t1">11:00–14:00</div>
+      <div className="t t2">17:00–20:40</div>
       <Day mid>{t("hours.fri")}</Day>
-      <div className="t t1">11:00--14:00</div>
-      <div className="t t2">17:00--21:00</div>
+      <div className="t t1">11:00–14:00</div>
+      <div className="t t2">17:00–21:00</div>
       <Day>{t("hours.satSun")}</Day>
-      <div className="t t1">11:00--14:30</div>
-      <div className="t t2">17:00--21:00</div>
+      <div className="t t1">11:00–14:30</div>
+      <div className="t t2">17:00–21:00</div>
     </div>
   );
 }
@@ -255,7 +255,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
               <p className="intro">{t("delivery.intro")}</p>
             )}
             {getLang() === "zh" ? (
-              <div className="free">* 宅配金額滿＄2200<span className="hang">，</span><br />可享免運費優惠<span className="hang">；</span><br />未滿酌收運費＄250 *</div>
+              <div className="free">* 宅配金額滿$2200<span className="hang">，</span><br />可享免運費優惠<span className="hang">；</span><br />未滿酌收運費$250 *</div>
             ) : (
               <div className="free">{t("delivery.free")}</div>
             )}

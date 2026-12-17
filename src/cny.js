@@ -1,15 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
-import { getLang, t } from "./i18n";
+import { getLang, segmentJa, t } from "./i18n";
 
 function glue(text) {
-  return String(text)
+  const plain = String(text).replace(/[\u200b\u2060]/g, "");
+  const next = plain
     .replaceAll("QR Code", "QR\u00A0Code")
     .replaceAll("New Year's", "New\u00A0Year's")
     .replaceAll("New Year", "New\u00A0Year")
-    .replaceAll("제야 당일", "제야\u00A0당일")
-    .replaceAll("배송비 ＄250", "배송비\u00A0＄250")
-    .replaceAll("＄2200 이상", "＄2200\u00A0이상")
-    .replaceAll("送料＄", "送料\u2060＄");
+    .replaceAll("석달그믐 당일", "석달그믐\u00A0당일")
+    .replaceAll("배송비 $250", "배송비\u00A0$250")
+    .replaceAll("$2200 이상", "$2200\u00A0이상")
+    .replaceAll("送料$", "送料\u2060$");
+  return getLang() === "ja" ? segmentJa(next) : next;
 }
 
 export const DELIVERY_URL = "https://dongmen-shop.web.app/?type=delivery";
@@ -93,7 +95,7 @@ export function CnyNews() {
                   <span>春節宅配・除夕自取 開放預訂</span>
                   <span>
                     <span className="m-line">春節宅配線上訂購現已開放，</span>
-                    <span className="m-line">滿＄2200 免運，未滿酌收運費＄250。</span>
+                    <span className="m-line">滿$2200 免運，未滿酌收運費$250。</span>
                   </span>
                   <span>
                     <span className="m-line">除夕當天也可線上預訂自取，</span>

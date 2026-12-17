@@ -1,7 +1,15 @@
+import { loadDefaultJapaneseParser } from "budoux";
 import zh from "./zh.json";
 import en from "./en.json";
 import ja from "./ja.json";
 import ko from "./ko.json";
+
+const jaParser = loadDefaultJapaneseParser();
+
+export function segmentJa(text) {
+  const plain = String(text).replace(/[\u200b\u2060]/g, "");
+  return jaParser.parse(plain).join("\u200b");
+}
 
 export const LANGS = ["zh", "en", "ja", "ko"];
 const DICTS = { zh, en, ja, ko };
@@ -28,9 +36,10 @@ function lookup(dict, key) {
 export function t(key) {
   const lang = getLang();
   const value = lookup(DICTS[lang], key);
-  if (value != null) return value;
-  const fallback = lookup(DICTS.zh, key);
-  return fallback != null ? fallback : key;
+  const chosen = value != null ? value : lookup(DICTS.zh, key);
+  if (chosen == null) return key;
+  if (lang === "ja" && typeof chosen === "string") return segmentJa(chosen);
+  return chosen;
 }
 
 export function pageFromHash() {

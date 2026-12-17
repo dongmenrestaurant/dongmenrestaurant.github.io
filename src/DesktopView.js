@@ -35,14 +35,14 @@ function Hours() {
   return (
     <div className="hours">
       <Day>{t("hours.monThu")}</Day>
-      <div className="t t1">11:00--14:00</div>
-      <div className="t t2">17:00--20:40</div>
+      <div className="t t1">11:00–14:00</div>
+      <div className="t t2">17:00–20:40</div>
       <Day mid>{t("hours.fri")}</Day>
-      <div className="t t1">11:00--14:00</div>
-      <div className="t t2">17:00--21:00</div>
+      <div className="t t1">11:00–14:00</div>
+      <div className="t t2">17:00–21:00</div>
       <Day>{t("hours.satSun")}</Day>
-      <div className="t t1">11:00--14:30</div>
-      <div className="t t2">17:00--21:00</div>
+      <div className="t t1">11:00–14:30</div>
+      <div className="t t2">17:00–21:00</div>
     </div>
   );
 }
