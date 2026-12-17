@@ -17,9 +17,9 @@
 :lang(ko){--pt-serif:"Noto Serif KR","Noto Serif CJK KR","Apple SD Gothic Neo",Batang,serif;--pt-sans:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 
 .pt-wrap{margin:44px auto 0;width:min(960px,100%)}
-.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
 .pt-card{display:flex;background:var(--pt-card);border:1px solid var(--pt-border);border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(59,42,32,.05),0 10px 24px rgba(59,42,32,.08)}
-.pt{height:100%}
+.pt{height:auto}
 
 .pt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-family:var(--pt-sans);color:var(--pt-ink);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .pt caption.pt-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -34,9 +34,10 @@
 .pt thead th{background:var(--pt-ink);color:var(--pt-ink-on);font-family:var(--pt-serif);font-weight:700;font-size:19px;letter-spacing:.24em;text-indent:.24em;line-height:1.3;padding:15px 12px;border-bottom:2px solid var(--red)}
 .pt thead th+th{border-left:1px solid rgba(255,248,236,.18)}
 
-.pt tbody th{font-weight:500;font-size:18px;letter-spacing:.02em}
+.pt tbody th{font-weight:500;font-size:18px;letter-spacing:.02em;text-wrap:balance}
+:lang(ja) .pt tbody th{word-break:keep-all;line-break:strict}
 .pt tbody td{font-size:18px;font-weight:400}
-.pt tbody .pt-spec{color:var(--pt-spec);letter-spacing:.04em}
+.pt tbody .pt-spec{color:var(--pt-spec);letter-spacing:.04em;border-left:1px solid var(--pt-line-col)}
 .pt tbody .pt-price{text-align:right;padding-right:28px;font-weight:500;font-variant-numeric:tabular-nums}
 .pt tbody tr:last-child>*{border-bottom:0}
 

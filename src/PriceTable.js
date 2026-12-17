@@ -32,6 +32,34 @@ function frozenName(zh) {
   return "냉동 " + dish.ko;
 }
 
+const JA_SUFFIXES = ["水餃子", "蒸し餃子", "焼き餃子", "焼き餅", "火鍋"];
+
+function ItemName({ text }) {
+  const lang = getLang();
+  if (lang === "en") {
+    return text.replaceAll("Hot Pot", "Hot\u00A0Pot").replaceAll("Pot Stickers", "Pot\u00A0Stickers");
+  }
+  if (lang !== "ja") return text;
+  const bits = [];
+  let rest = text;
+  if (rest.startsWith("冷凍")) {
+    bits.push("冷凍");
+    rest = rest.slice(2);
+  }
+  const suffix = JA_SUFFIXES.find((item) => rest.endsWith(item) && rest.length > item.length);
+  if (suffix) {
+    bits.push(rest.slice(0, -suffix.length), suffix);
+  } else if (rest) {
+    bits.push(rest);
+  }
+  return bits.map((bit, index) => (
+    <React.Fragment key={bit + index}>
+      {index > 0 ? <wbr /> : null}
+      {bit}
+    </React.Fragment>
+  ));
+}
+
 function money(amount) {
   return "$" + amount;
 }
@@ -64,7 +92,7 @@ export default function PriceTable() {
             <tbody>
               {DUMPLINGS.map(([zh, unit, price]) => (
                 <tr key={zh}>
-                  <th scope="row">{frozenName(zh)}</th>
+                  <th scope="row"><ItemName text={frozenName(zh)} /></th>
                   <td className="pt-spec">{t("delivery." + unit)}</td>
                   <td className="pt-price">{money(price)}</td>
                 </tr>
@@ -85,14 +113,14 @@ export default function PriceTable() {
               {HOTPOTS.map(([key, sizes]) =>
                 sizes.map(([price, size], index) => (
                   <tr key={key + size} className={index === 0 ? "pt-group-start" : undefined}>
-                    {index === 0 ? <th scope="rowgroup" rowSpan={3}>{t("delivery." + key)}</th> : null}
+                    {index === 0 ? <th scope="rowgroup" rowSpan={3}><ItemName text={t("delivery." + key)} /></th> : null}
                     <td className="pt-spec pt-size">{t("delivery." + size)}</td>
                     <td className="pt-price">{money(price)}</td>
                   </tr>
                 ))
               )}
               <tr className="pt-group-start">
-                <th scope="row">{frozenName("蔥油餅")}</th>
+                <th scope="row"><ItemName text={frozenName("蔥油餅")} /></th>
                 <td className="pt-spec">{t("delivery.perSlice")}</td>
                 <td className="pt-price">{money(55)}</td>
               </tr>
