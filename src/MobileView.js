@@ -77,7 +77,7 @@ function Footer() {
   );
 }
 
-function Enlarge({ src, alt, onOpen }) {
+function Enlarge({ src, thumb, alt, onOpen }) {
   const open = (event) => {
     event.preventDefault();
     onOpen(src);
@@ -85,7 +85,7 @@ function Enlarge({ src, alt, onOpen }) {
   return (
     <div className="enlarge">
       <a className="enlarge__img" href={src} onClick={open}>
-        <img src={src} alt={alt} />
+        <img src={thumb || src} alt={alt} />
       </a>
       <a className="enlarge__hint" href={src} onClick={open}>
         <ZoomIcon />
@@ -232,9 +232,9 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
             <h1 className="page-title">{t("menu.title")}</h1>
           </div>
           <div className="page-body">
-            <Enlarge src="/images/menu-first-page.jpg" alt={t("menu.alt1")} onOpen={onOpenLightbox} />
+            <Enlarge src={getLang() === "ko" ? "/images/menu-first-page_ko.jpg" : "/images/menu-first-page.jpg"} thumb={getLang() === "ko" ? "/images/menu-first-page_ko_small.jpg" : undefined} alt={t("menu.alt1")} onOpen={onOpenLightbox} />
             <div className="note">{t("menu.note")}</div>
-            <Enlarge src="/images/menu-second-page.jpg" alt={t("menu.alt2")} onOpen={onOpenLightbox} />
+            <Enlarge src={getLang() === "ko" ? "/images/menu-second-page_ko.jpg" : "/images/menu-second-page.jpg"} thumb={getLang() === "ko" ? "/images/menu-second-page_ko_small.jpg" : undefined} alt={t("menu.alt2")} onOpen={onOpenLightbox} />
             <div className="note">{t("menu.note")}</div>
           </div>
         </main>
