@@ -30,6 +30,7 @@ export function DeliveryCny() {
   return (
     <div className="cny-delivery delivery-entry">
       <div className="cny-label"><span>{t("delivery.cnyLabel")}</span></div>
+      {getLang() === "en" ? <p className="cny-ship">{t("delivery.shipDates")}</p> : null}
       <a className="btn-primary delivery-cta" href={DELIVERY_URL} target="_blank" rel="noopener noreferrer">
         <span>{t("delivery.cta")}</span>
         <ArrowIcon />

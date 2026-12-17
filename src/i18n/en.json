@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Dongmen Dumpling Restaurant",
-    "description": "Dongmen Dumpling Restaurant in Taipei. Dumplings and pot stickers, with delivery and takeout."
+    "description": "Dongmen Dumpling Restaurant in Taipei. Dumplings and pot stickers, with shipping and takeout."
   },
   "name": "Dongmen Dumpling Restaurant",
   "nav": {
     "history": "Our Story",
     "food": "The Menu",
-    "delivery": "Delivery",
+    "delivery": "Shipping",
     "takeout": "Takeout"
   },
   "lang": {
@@ -29,7 +29,7 @@
     "zoom": "Enlarge",
     "close": "Close",
     "lightbox": "Enlarged view",
-    "newsCny": "Lunar New Year delivery and New Year's Eve pickup",
+    "newsCny": "Lunar New Year Shipping and New Year's Eve pickup",
     "newsQr": "Takeout QR ordering"
   },
   "footer": {
@@ -67,11 +67,11 @@
     "zoom": "Enlarge"
   },
   "delivery": {
-    "title": "Delivery",
-    "intro": "We deliver frozen dumplings, Scallion Pancake, hot pots, and more. To order, email or call us.",
-    "free": "* Free delivery on orders of $2200 or more; a $250 fee applies below that *",
-    "note": "* For other items by delivery, please call *",
-    "alt": "Delivery price list",
+    "title": "Shipping",
+    "intro": "We ship frozen dumplings, Scallion Pancake, hot pots, and more. To order, email or call us.",
+    "free": "* Free shipping on orders of $2200 or more; a $250 fee applies below that *",
+    "note": "* For other items by shipping, please call *",
+    "alt": "Shipping price list",
     "colItem": "Item",
     "colSpec": "Unit",
     "colPrice": "Price",
@@ -84,8 +84,9 @@
     "hotpotPickle": "Pickled Cabbage & Pork Hot Pot",
     "hotpotLamb": "Braised Mutton Hot Pot",
     "hotpotBeef": "Braised Beef Hot Pot",
-    "cnyLabel": "Lunar New Year delivery",
-    "cta": "Order delivery"
+    "cnyLabel": "Lunar New Year Shipping",
+    "shipDates": "Ships Jan 25–29",
+    "cta": "Order shipping"
   },
   "takeout": {
     "title": "Takeout",
@@ -98,11 +99,11 @@
   },
   "news": {
     "title": "News",
-    "cnyTitle": "Lunar New Year delivery and New Year's Eve pickup now open for pre-order",
-    "cnyBody": "Lunar New Year delivery is open to order. Delivery is free from $2200; below that, the fee is $250. New Year's Eve pickup can be reserved online. Order ahead.",
+    "cnyTitle": "Lunar New Year shipping and New Year's Eve pickup now open for pre-order",
+    "cnyBody": "Lunar New Year Shipping is open to order. Shipping is free from $2200; below that, the fee is $250. Ships Jan 25–29. New Year's Eve pickup can be reserved online. Order ahead.",
     "qrTitle": "Takeout ordering by QR Code is now open",
     "qrBody": "You can order takeout from the QR Code on the takeout page. If you need it sooner, call during opening hours and we will help arrange it.",
-    "btnDelivery": "Lunar New Year delivery",
+    "btnDelivery": "Lunar New Year Shipping",
     "btnPickup": "New Year's Eve pickup",
     "btnTakeout": "Takeout"
   }

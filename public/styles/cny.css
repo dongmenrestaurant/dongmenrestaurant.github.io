@@ -4,6 +4,7 @@
 .btn-primary .ico-arrow{width:24px;height:24px;flex:none;margin-left:-.12em}
 .delivery-entry{display:flex;flex-direction:column;align-items:center}
 .cny-label{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin-bottom:14px;font-family:var(--brush);font-weight:700;color:var(--red-text);letter-spacing:.3em;text-indent:.3em;line-height:1.2}
+.cny-ship{margin:-4px 0 14px;text-align:center;font-size:17px;line-height:1.4;letter-spacing:.04em;color:var(--ink)}
 .cny-label::before,.cny-label::after{content:"";flex:1;max-width:72px;height:1px;background:var(--red);opacity:.55}
 
 .takeout-cards{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:40px}

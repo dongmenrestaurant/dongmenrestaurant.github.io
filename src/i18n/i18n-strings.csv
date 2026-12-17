@@ -1,10 +1,10 @@
 key,zh,en,ja,ko
 meta.title,東門餃子館,Dongmen Dumpling Restaurant,東門餃子館,東門餃子館
-meta.description,東門餃子館,"Dongmen Dumpling Restaurant in Taipei. Dumplings and pot stickers, with delivery and takeout.",台北の東門餃子館（とうもんぎょうざかん）。水餃子・焼き餃子、宅配とお持ち帰り。,"타이베이 東門餃子館(동문교자관). 만두와 군만두, 택배와 포장."
+meta.description,東門餃子館,"Dongmen Dumpling Restaurant in Taipei. Dumplings and pot stickers, with shipping and takeout.",台北の東門餃子館（とうもんぎょうざかん）。水餃子・焼き餃子、宅配とお持ち帰り。,"타이베이 東門餃子館(동문교자관). 만두와 군만두, 택배와 포장."
 name,東門餃子館,Dongmen Dumpling Restaurant,東門餃子館（とうもんぎょうざかん）,東門餃子館 (동문교자관)
 nav.history,東門歷史,Our Story,東門のあゆみ,동문의 이야기
 nav.food,美食介紹,The Menu,料理の​ご⁠案⁠内,메뉴
-nav.delivery,宅配資訊,Delivery,宅配,택배
+nav.delivery,宅配資訊,Shipping,宅配,택배
 nav.takeout,外帶自取,Takeout,お持ち帰り,포장
 lang.zh,中文,中文,中文,中文
 lang.en,English,English,English,English
@@ -22,7 +22,7 @@ aria.email,Email,Email,メール,이메일
 aria.zoom,點擊放大,Enlarge,拡大,크게 보기
 aria.close,關閉,Close,閉じる,닫기
 aria.lightbox,放大檢視,Enlarged view,拡大表示,확대 보기
-aria.newsCny,春節宅配與除夕自取,Lunar New Year delivery and New Year's Eve pickup,旧正月の配送と旧正月・大晦日（旧暦）のお持ち帰り,설 택배와 석달그믐 포장
+aria.newsCny,春節宅配與除夕自取,Lunar New Year Shipping and New Year's Eve pickup,旧正月の配送と旧正月・大晦日（旧暦）のお持ち帰り,설 택배와 석달그믐 포장
 aria.newsQr,外帶自取 QR Code 訂餐,Takeout QR ordering,お持ち帰り QR Code 注文,포장 QR Code 주문
 footer.contact,聯絡資訊,Contact,お問い合わせ,연락처
 footer.hours,營業時間,Hours,営業時間,영업시간
@@ -48,11 +48,11 @@ menu.note,* 更多品項及季節限⁠定⁠菜⁠色請至外帶自取網頁�
 menu.alt1,菜單第一頁,"Menu, page one",メニュー 1ページ目,메뉴 첫 페이지
 menu.alt2,菜單第二頁,"Menu, page two",メニュー 2ページ目,메뉴 둘째 페이지
 menu.zoom,點擊放大,Enlarge,拡大する,크게 보기
-delivery.title,宅配資訊,Delivery,宅配,택배
-delivery.intro,本店提供冷凍餃類、冷凍蔥油餅、火鍋等品項之宅配服務。如有訂購需求請來信或來電告知,"We deliver frozen dumplings, Scallion Pancake, hot pots, and more. To order, email or call us.",冷凍の餃子、ネギ入り焼き餅、火鍋などを宅配しています。ご注文はメールまたはお電話で。,"냉동 만두, 총요우빙, 훠궈 등을 택배로 보냅니다. 주문은 이메일이나 전화로 해 주세요."
-delivery.free,* 宅配金額滿$2200，可享免運費優惠；未滿酌收運費$250 *,* Free delivery on orders of $2200 or more; a $250 fee applies below that *,※ 宅配は$2200以上で送料無料。それ未満は送料$250をいただきます ※,"* $2200 이상 무료 배송, 미만은 배송비 $250 *"
-delivery.note,* 如有需其他品項之宅配服務請來電洽詢 *,"* For other items by delivery, please call *",※ ほかの品の宅配はお電話でご相談ください ※,* 다른 메뉴의 택배는 전화로 문의해 주세요 *
-delivery.alt,宅配價目表,Delivery price list,宅配の価格表,택배 가격표
+delivery.title,宅配資訊,Shipping,宅配,택배
+delivery.intro,本店提供冷凍餃類、冷凍蔥油餅、火鍋等品項之宅配服務。如有訂購需求請來信或來電告知,"We ship frozen dumplings, Scallion Pancake, hot pots, and more. To order, email or call us.",冷凍の餃子、ネギ入り焼き餅、火鍋などを宅配しています。ご注文はメールまたはお電話で。,"냉동 만두, 총요우빙, 훠궈 등을 택배로 보냅니다. 주문은 이메일이나 전화로 해 주세요."
+delivery.free,* 宅配金額滿$2200，可享免運費優惠；未滿酌收運費$250 *,* Free shipping on orders of $2200 or more; a $250 fee applies below that *,※ 宅配は$2200以上で送料無料。それ未満は送料$250をいただきます ※,"* $2200 이상 무료 배송, 미만은 배송비 $250 *"
+delivery.note,* 如有需其他品項之宅配服務請來電洽詢 *,"* For other items by shipping, please call *",※ ほかの品の宅配はお電話でご相談ください ※,* 다른 메뉴의 택배는 전화로 문의해 주세요 *
+delivery.alt,宅配價目表,Shipping price list,宅配の価格表,택배 가격표
 delivery.colItem,品項,Item,品目,품목
 delivery.colSpec,規格,Unit,規格,규격
 delivery.colPrice,金額,Price,金額,금액
@@ -65,8 +65,9 @@ delivery.sizeL,大,L,大,대
 delivery.hotpotPickle,酸菜白肉鍋,Pickled Cabbage & Pork Hot Pot,中国東北の白菜漬物・豚肉入り鍋,동북소금에절인양배추삼겹살훠궈
 delivery.hotpotLamb,羊肉火鍋（紅燒）,Braised Mutton Hot Pot,羊肉の醤油煮込み鍋,양고기훠궈
 delivery.hotpotBeef,牛肉火鍋（紅燒）,Braised Beef Hot Pot,牛肉の醤油煮込み鍋,소고기훠궈
-delivery.cnyLabel,春節宅配,Lunar New Year delivery,旧正月の配送,설 택배
-delivery.cta,前往宅配訂購,Order delivery,宅配を注文する,택배 주문하기
+delivery.cnyLabel,春節宅配,Lunar New Year Shipping,旧正月の配送,설 택배
+delivery.shipDates,,Ships Jan 25–29,,
+delivery.cta,前往宅配訂購,Order shipping,宅配を注文する,택배 주문하기
 takeout.title,外帶自取,Takeout,お持ち帰り,포장
 takeout.call,若訂單時間較為緊迫，歡迎來電訂餐,"If you are short on time, call and we will have your order ready.",お時間が迫っているときは、お電話でご予約ください。,시간이 급하면 전화로 주문해 주세요. 맞춰 드리겠습니다.
 takeout.order,點我線上點餐,Order online,オンラインで注文,온라인으로 주문
@@ -75,11 +76,11 @@ takeout.pickupBtn,點我除夕自取預訂,Reserve New Year's Eve pickup,旧正�
 takeout.qrAlt,外帶自取QRcode,Takeout QR code,お持ち帰りQRコード,포장 QR 코드
 takeout.pickupAlt,除夕自取預訂 QR Code,New Year's Eve pickup QR code,旧正月・大晦日（旧暦）のお持ち帰り予約のQRコード,석달그믐 포장 예약 QR 코드
 news.title,最新消息,News,お知らせ,소식
-news.cnyTitle,春節宅配・除夕自取 開放預訂,Lunar New Year delivery and New Year's Eve pickup now open for pre-order,旧正月の配送と旧正月・大晦日（旧暦）のお持ち帰り、​予約受付中,"설 택배와 석달그믐 포장, 예약이 열렸습니다"
-news.cnyBody,春節宅配線上訂購現已開放，滿$2200 免運，未滿酌收運費$250。除夕當天也可線上預訂自取，歡迎提早下單。,"Lunar New Year delivery is open to order. Delivery is free from $2200; below that, the fee is $250. New Year's Eve pickup can be reserved online. Order ahead.",旧正月の配送注文を受け付けています。$2200以上で送料無料、未満は送料$250です。大晦日（旧暦）当日のお持ち帰りも​オンラインで予約できます。お早めにどうぞ。,"설 택배 주문을 받습니다. $2200 이상은 무료 배송이고, 미만은 배송비 $250입니다. 석달그믐 당일 포장도 온라인으로 예약할 수 있습니다. 미리 주문해 주세요."
+news.cnyTitle,春節宅配・除夕自取 開放預訂,Lunar New Year shipping and New Year's Eve pickup now open for pre-order,旧正月の配送と旧正月・大晦日（旧暦）のお持ち帰り、​予約受付中,"설 택배와 석달그믐 포장, 예약이 열렸습니다"
+news.cnyBody,春節宅配線上訂購現已開放，滿$2200 免運，未滿酌收運費$250。除夕當天也可線上預訂自取，歡迎提早下單。,"Lunar New Year Shipping is open to order. Shipping is free from $2200; below that, the fee is $250. Ships Jan 25–29. New Year's Eve pickup can be reserved online. Order ahead.",旧正月の配送注文を受け付けています。$2200以上で送料無料、未満は送料$250です。大晦日（旧暦）当日のお持ち帰りも​オンラインで予約できます。お早めにどうぞ。,"설 택배 주문을 받습니다. $2200 이상은 무료 배송이고, 미만은 배송비 $250입니다. 석달그믐 당일 포장도 온라인으로 예약할 수 있습니다. 미리 주문해 주세요."
 news.qrTitle,外帶自取 QR Code 訂餐服務正式上線,Takeout ordering by QR Code is now open,お持ち帰りは QR Code から注文できます,포장 주문을 QR Code로 할 수 있습니다
 news.qrBody,即日起可透過外帶自取頁面內 QR Code 連結點餐自取。如希望較快取餐，仍可於營業時間來電訂餐，我們很樂意為您協助安排。,"You can order takeout from the QR Code on the takeout page. If you need it sooner, call during opening hours and we will help arrange it.",お持ち帰りページの QR Code から、ご自身で​注文いただけます。お急ぎのときは​営業時間内にお電話ください。手配いたします。,포장 페이지의 QR Code로 직접 주문하실 수 있습니다. 더 빨리 찾으시려면 영업시간에 전화해 주세요. 도와드리겠습니다.
-news.btnDelivery,春節宅配,Lunar New Year delivery,旧正月の配送,설 택배
+news.btnDelivery,春節宅配,Lunar New Year Shipping,旧正月の配送,설 택배
 news.btnPickup,除夕自取,New Year's Eve pickup,旧正月・大晦日（旧暦）のお持ち帰り,석달그믐 포장
 news.btnTakeout,外帶自取,Takeout,お持ち帰り,포장
 dish.1.豬肉水餃,豬肉水餃,Pork Dumplings,豚肉入り水餃子,돼지고기만두
