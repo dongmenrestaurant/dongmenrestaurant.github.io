@@ -202,7 +202,6 @@ export default function DesktopView({ page, onNavigate, onOpenLightbox, lightbox
             <div className="free">{t("delivery.free")}</div>
             <div className="sheet-whole">
               <PriceTable />
-              <p className="price-note">{t("delivery.note")}</p>
             </div>
           </div>
         </main>

@@ -50,38 +50,57 @@ function Head() {
 
 export default function PriceTable() {
   return (
-    <div className="price-tables">
-      <table className="price-table">
-        <Head />
-        <tbody>
-          {DUMPLINGS.map(([zh, unit, price]) => (
-            <tr key={zh}>
-              <td>{frozenName(zh)}</td>
-              <td>{t("delivery." + unit)}</td>
-              <td>{money(price)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <table className="price-table">
-        <Head />
-        <tbody>
-          {HOTPOTS.map(([key, sizes]) =>
-            sizes.map(([price, size], index) => (
-              <tr key={key + size}>
-                {index === 0 ? <td rowSpan={3}>{t("delivery." + key)}</td> : null}
-                <td>{t("delivery." + size)}</td>
-                <td>{money(price)}</td>
+    <div className="pt-wrap">
+      <div className="pt-grid">
+        <div className="pt-card">
+          <table className="pt pt--items">
+            <caption className="pt-sr">{t("delivery.alt")}</caption>
+            <colgroup>
+              <col className="c-item" />
+              <col className="c-spec" />
+              <col className="c-price" />
+            </colgroup>
+            <Head />
+            <tbody>
+              {DUMPLINGS.map(([zh, unit, price]) => (
+                <tr key={zh}>
+                  <th scope="row">{frozenName(zh)}</th>
+                  <td className="pt-spec">{t("delivery." + unit)}</td>
+                  <td className="pt-price">{money(price)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="pt-card">
+          <table className="pt pt--sets">
+            <caption className="pt-sr">{t("delivery.alt")}</caption>
+            <colgroup>
+              <col className="c-item" />
+              <col className="c-spec" />
+              <col className="c-price" />
+            </colgroup>
+            <Head />
+            <tbody>
+              {HOTPOTS.map(([key, sizes]) =>
+                sizes.map(([price, size], index) => (
+                  <tr key={key + size} className={index === 0 ? "pt-group-start" : undefined}>
+                    {index === 0 ? <th scope="rowgroup" rowSpan={3}>{t("delivery." + key)}</th> : null}
+                    <td className="pt-spec pt-size">{t("delivery." + size)}</td>
+                    <td className="pt-price">{money(price)}</td>
+                  </tr>
+                ))
+              )}
+              <tr className="pt-group-start">
+                <th scope="row">{frozenName("蔥油餅")}</th>
+                <td className="pt-spec">{t("delivery.perSlice")}</td>
+                <td className="pt-price">{money(55)}</td>
               </tr>
-            ))
-          )}
-          <tr>
-            <td>{frozenName("蔥油餅")}</td>
-            <td>{t("delivery.perSlice")}</td>
-            <td>{money(55)}</td>
-          </tr>
-        </tbody>
-      </table>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className="price-note pt-note">{t("delivery.note")}</p>
     </div>
   );
 }

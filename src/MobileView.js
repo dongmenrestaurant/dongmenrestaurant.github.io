@@ -262,7 +262,6 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
             <div className="sheet-whole">
               <PriceTable />
             </div>
-            <p className="price-note">{t("delivery.note")}</p>
           </div>
         </main>
       )}

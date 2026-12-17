@@ -9,6 +9,7 @@
 @import url("desktop.css");
 @import url("cny.css");
 @import url("i18n.css");
+@import url("price-table.css");
 
 * {
   box-sizing: border-box;

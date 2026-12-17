@@ -41,22 +41,6 @@
 .delivery .page-body:has(.cny-delivery)>.sheet-whole{order:4}
 .delivery .page-body:has(.cny-delivery)>.price-note{order:5}
 
-.price-tables{display:flex;flex-direction:column;gap:22px;width:100%}
-.price-table{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed;color:#3B2A20}
-.price-table th,.price-table td{border:1px solid #3B2A20;padding:8px 6px;text-align:center;vertical-align:middle;line-height:1.45;overflow-wrap:break-word}
-.price-table th{font-family:"GenYoMin","Noto Serif","Noto Serif JP","Noto Serif KR",serif;font-weight:700;font-size:18px}
-.price-table td:first-child{text-align:left;padding-left:10px}
-:lang(en) .price-table th{font-family:"Noto Serif",serif}
-:lang(ja) .price-table th{font-family:"Noto Serif JP",serif}
-:lang(ko) .price-table th{font-family:"Noto Serif KR",serif}
-:lang(ko) .price-table td{word-break:keep-all;overflow-wrap:break-word}
-@media (min-width:769px){
-  .price-tables{flex-direction:row;align-items:flex-start;justify-content:center;gap:28px}
-  .price-table{width:calc(50% - 14px);font-size:16px}
-  .price-table th{font-size:20px}
-  .price-table th,.price-table td{padding:10px 12px}
-}
-
 .btn-primary,.delivery-cta,.card-btn,.news-cta,.tel-btn.tel-btn--takeout{background:#3B2A20;color:#FFF8EC;border:0;box-shadow:0 4px 12px rgba(59,42,32,.24),0 2px 0 #241811}
 .btn-primary,.delivery-cta,.card-btn,.news-cta,.tel-btn.tel-btn--takeout{transition:background-color .18s,color .18s,box-shadow .18s,transform .12s}
 @media (hover:hover){
