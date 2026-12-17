@@ -17,10 +17,13 @@
 
 .news--top{margin-top:0}
 .news-carousel{width:100%}
-.news-item{background:#fff;border:1px solid #E3DACA;border-radius:6px}
+.news-viewport{display:grid}
+.news-viewport > .news-item{grid-area:1 / 1;visibility:hidden;pointer-events:none}
+.news-viewport > .news-item.is-active{visibility:visible;pointer-events:auto}
+.news-item{display:flex;flex-direction:column;background:#fff;border:1px solid #E3DACA;border-radius:6px}
 .news-item--orig{padding:16px 18px}
 .news--top .news-item,.news--top .news__text,.news--top .news__text span{text-align:center}
-.cny-news__links{display:flex;gap:12px;margin-top:18px}
+.news-card__actions{display:flex;gap:12px;margin-top:auto;padding-top:18px}
 .news-cta{flex:1 1 0;min-height:56px;font-size:20px}
 .news-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
 .news-dots button{display:block;width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#CFC6B6;cursor:pointer}
@@ -60,8 +63,7 @@
   .news--top .cny-br{display:none}
   .news--top .news__text .m-line{display:block;white-space:nowrap;text-align:center;font-size:15px;font-weight:400;line-height:1.7;margin:0}
   .news--top .news__text > span:first-child .m-line{font-size:17px;font-weight:700}
-  .news--top .cny-news .news__text > span:first-child{font-size:17px;font-weight:700}
-  .news--top .cny-news .news__text > span:first-child{white-space:nowrap}
+  .news--top .cny-news .news__text > span:first-child{font-size:17px;font-weight:700;white-space:nowrap}
   .news--top{padding:32px var(--gutter) 36px;background:linear-gradient(180deg,#EFE6D4,var(--paper));border-bottom:1px solid #E3DACA}
   .news--top .sec-title{font-size:40px;margin-bottom:22px}
   .news--top + .sec--first{padding-top:44px}
@@ -81,8 +83,9 @@
   .news-carousel{width:min(880px,100%);margin:0 auto}
   .news--top{margin-top:0;padding:56px var(--pad) 60px;background:linear-gradient(180deg,#EFE6D4,var(--paper));border-bottom:1px solid #E3DACA}
   .news--top .sec-title{margin-bottom:30px}
-  .cny-news__links{gap:20px;justify-content:center}
-  .news-cta{flex:0 0 340px;min-height:64px;font-size:23px}
+  .news-card__actions{gap:20px;justify-content:center}
+  .news-cta{flex:0 1 340px;min-height:64px;font-size:23px}
+  .news--top .cny-br{display:none}
   .news-item--orig{padding:20px 26px}
   .home .news--top + .row--about{padding-top:72px}
   .news--top .news__text span span{display:inline;font-weight:inherit;font-size:inherit;margin:0;line-height:inherit}
