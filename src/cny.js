@@ -48,16 +48,31 @@ export function CnyNews() {
         <div className="news-viewport">
           <div className="news-item news-item--orig" hidden={slide !== 0}>
             <p className="news__text">
-              <span>外帶自取 <span className="m-keep">QR Code</span> 訂餐服務正式上線</span>
-              <span>即日起可透過外帶自取頁面內 <span className="m-keep">QR Code</span> 連結點餐自取 </span>
-              <span>如希望較快取餐，仍可於營業時間來電訂餐，我們很樂意為您協助安排</span>
+              <span>
+                <span className="m-line">外帶自取 QR Code </span>
+                <span className="m-line">訂餐服務正式上線</span>
+              </span>
+              <span>
+                <span className="m-line">即日起可透過外帶自取頁面內 </span>
+                <span className="m-line">QR Code 連結點餐自取</span>
+              </span>
+              <span>
+                <span className="m-line">如希望較快取餐，仍可於營業時間</span>
+                <span className="m-line">來電訂餐，我們很樂意為您協助安排</span>
+              </span>
             </p>
           </div>
           <div className="news-item news-item--orig cny-news" hidden={slide !== 1}>
             <p className="news__text">
               <span>春節宅配・除夕自取 <br className="cny-br" />開放預訂</span>
-              <span>春節宅配線上訂購現已開放，滿<span className="m-keep">＄2200</span> 免運，未滿酌收運費<span className="m-keep">＄250</span>。 </span>
-              <span>除夕當天也可線上預訂自取，歡迎提早下單。</span>
+              <span>
+                <span className="m-line">春節宅配線上訂購現已開放，</span>
+                <span className="m-line">滿＄2200 免運，未滿酌收運費＄250。</span>
+              </span>
+              <span>
+                <span className="m-line">除夕當天也可線上預訂自取，</span>
+                <span className="m-line">歡迎提早下單。</span>
+              </span>
             </p>
           </div>
         </div>
