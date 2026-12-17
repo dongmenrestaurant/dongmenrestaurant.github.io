@@ -39,7 +39,7 @@ export function TakeoutCards() {
   );
 }
 
-export function CnyNews({ onTakeout }) {
+export function CnyNews() {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef(null);
@@ -50,11 +50,6 @@ export function CnyNews({ onTakeout }) {
     const id = window.setInterval(() => setSlide((current) => (current + 1) % 2), 5000);
     return () => window.clearInterval(id);
   }, [paused, slide]);
-
-  const goTakeout = (event) => {
-    event.preventDefault();
-    if (onTakeout) onTakeout();
-  };
 
   return (
     <section className="news news--top">
@@ -118,7 +113,7 @@ export function CnyNews({ onTakeout }) {
               </span>
             </p>
             <div className="news-card__actions news-card__actions--one">
-              <a className="btn-primary news-cta" href="#contactus" onClick={goTakeout}>
+              <a className="btn-primary news-cta" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
                 <span>外帶自取</span>
                 <ArrowIcon />
               </a>

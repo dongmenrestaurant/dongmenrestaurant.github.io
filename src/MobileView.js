@@ -173,7 +173,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
 
       {page === "homepage" && (
         <main className="m-page">
-          <CnyNews onTakeout={() => onNavigate("contactus")} />
+          <CnyNews />
           <section className="sec sec--first">
             <h2 className="sec-title">關於東門</h2>
             <p className="prose indent">民國50年的某個傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓得更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有60餘個寒暑，這份從街頭開始累積的滋味，也在時光流轉中，悄悄成為許多人心中難以忘懷的回憶。</p>

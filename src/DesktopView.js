@@ -115,7 +115,7 @@ export default function DesktopView({ page, onNavigate, onOpenLightbox, lightbox
 
       {page === "homepage" && (
         <main className="home d-page">
-          <CnyNews onTakeout={() => onNavigate("contactus")} />
+          <CnyNews />
           <section className="row row--about">
             <div className="row__text">
               <h2 className="sec-title">關於東門</h2>
