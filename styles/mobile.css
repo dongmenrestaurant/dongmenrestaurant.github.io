@@ -148,7 +148,7 @@ body.menu-open{overflow:hidden}
 
 /* ---------- v4：回到原站結構後的補充樣式 ---------- */
 .sec--first{padding-top:48px}
-.sec--food{padding-top:56px}
+.sec--food{padding-top:56px;padding-bottom:48px}
 .photo--about{margin:44px -4px 0}
 .photo--food{margin:0 -4px 34px}
 .footer-divider{border:0;border-top:1px solid var(--line);margin:0}

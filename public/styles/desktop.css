@@ -139,7 +139,8 @@ h1,h2,h3,p,figure{margin:0}
 
 /* ---------- Footer：左 聯絡｜中 營業時間（頁面正中）｜右 外部連結（圖示）｜底 版權 ---------- */
 .footer-divider{border:0;border-top:1px solid var(--line);margin:56px 0 0}
-.home+.footer-divider,.news+.footer-divider{margin-top:0}
+.news+.footer-divider{margin-top:0}
+.home+.footer-divider{margin-top:48px}
 .site-footer{background:var(--mist);color:var(--paper-ink);padding:48px max(var(--pad),calc((100% - var(--wrap))/2)) 28px}
 .footer-in{display:grid;grid-template-columns:1fr auto 1fr;gap:48px;align-items:start}
 .footer-col--l{justify-self:start}
