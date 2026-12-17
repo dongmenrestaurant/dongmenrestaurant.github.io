@@ -16,6 +16,8 @@ if (!fs.existsSync(path.join(buildDir, "index.html"))) {
   process.exit(1);
 }
 
+require("child_process").spawnSync(process.execPath, [path.join(__dirname, "write-lang-pages.js"), buildDir], { stdio: "inherit" });
+
 fs.rmSync(path.join(root, "static"), { recursive: true, force: true });
 
 function copyRecursive(from, to) {

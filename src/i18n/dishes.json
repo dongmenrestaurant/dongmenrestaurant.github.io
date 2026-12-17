@@ -1,0 +1,611 @@
+[
+  {
+    "zh": "豬肉水餃",
+    "spec": "10粒",
+    "en": "Pork Dumplings",
+    "ja": "豚肉入り水餃子",
+    "ko": "돼지고기만두"
+  },
+  {
+    "zh": "韭菜鮮肉水餃",
+    "spec": "10粒",
+    "en": "Pork & Chive Dumplings",
+    "ja": "豚肉ニラ入り水餃子",
+    "ko": "돼지고기부추만두"
+  },
+  {
+    "zh": "牛肉水餃",
+    "spec": "10粒",
+    "en": "Beef Dumplings",
+    "ja": "牛肉入り水餃子",
+    "ko": "소고기만두"
+  },
+  {
+    "zh": "豬肉蒸餃",
+    "spec": "10粒",
+    "en": "Steamed Pork Dumplings",
+    "ja": "豚肉入り蒸し餃子",
+    "ko": "돼지고기찐만두"
+  },
+  {
+    "zh": "牛肉蒸餃",
+    "spec": "10粒",
+    "en": "Steamed Beef Dumplings",
+    "ja": "牛肉入り蒸し餃子",
+    "ko": "소고기찐만두"
+  },
+  {
+    "zh": "花素蒸餃",
+    "spec": "10粒",
+    "en": "Steamed Vegetable Dumplings",
+    "ja": "野菜入り蒸し餃子",
+    "ko": "야채찐만두"
+  },
+  {
+    "zh": "鮮蝦蒸餃",
+    "spec": "10粒",
+    "en": "Steamed Shrimp Dumplings",
+    "ja": "海老入り蒸し餃子",
+    "ko": "새우찐만두"
+  },
+  {
+    "zh": "豬肉鍋貼",
+    "spec": "10粒",
+    "en": "Pork Pot Stickers",
+    "ja": "豚肉入り焼き餃子",
+    "ko": "돼지고기군만두"
+  },
+  {
+    "zh": "牛肉鍋貼",
+    "spec": "10粒",
+    "en": "Beef Pot Stickers",
+    "ja": "牛肉入り焼き餃子",
+    "ko": "소고기군만두"
+  },
+  {
+    "zh": "花素鍋貼",
+    "spec": "10粒",
+    "en": "Vegetable Pot Stickers",
+    "ja": "野菜入り焼き餃子",
+    "ko": "야채군만두"
+  },
+  {
+    "zh": "蔥油餅",
+    "spec": "",
+    "en": "Scallion Pancake",
+    "ja": "ネギ入り焼き餅",
+    "ko": "총요우빙"
+  },
+  {
+    "zh": "酸辣湯餃",
+    "spec": "豬肉餡",
+    "en": "Hot & Sour Dumpling Soup",
+    "ja": "水餃子入りサンラータン",
+    "ko": "매운물만두국물"
+  },
+  {
+    "zh": "牛肉湯餃",
+    "spec": "豬肉餡",
+    "en": "Braised Beef Dumpling Soup",
+    "ja": "水餃子入り牛肉煮込みスープ",
+    "ko": "소고기물만두국물"
+  },
+  {
+    "zh": "牛肉麵",
+    "spec": "小",
+    "en": "Braised Beef Noodle Soup",
+    "ja": "牛肉麺 (牛肉の醤油煮込み麺)",
+    "ko": "소고기국수스프"
+  },
+  {
+    "zh": "牛肉湯麵",
+    "spec": "小",
+    "en": "Braised Beef Noodle Soup (w/o Beef)",
+    "ja": "牛肉スープ麺 (肉なし)",
+    "ko": "소고기국수스프 (소고기 없이)"
+  },
+  {
+    "zh": "酸辣麵",
+    "spec": "小",
+    "en": "Hot & Sour Noodle Soup",
+    "ja": "サンラータン麺 (辛くて酸っぱいスープの麺)",
+    "ko": "산라탕면"
+  },
+  {
+    "zh": "三鮮麵",
+    "spec": "小",
+    "en": "Three Fresh Noodle Soup (w/ Shrimp, Squid, and Pork)",
+    "ja": "海老・イカ・豚肉・野菜入り麺",
+    "ko": "삼선면 (새우, 오징어, 돼지고기가들어간면요리)"
+  },
+  {
+    "zh": "大滷麵",
+    "spec": "小",
+    "en": "Pork, Egg, and Mushroom Noodle Soup",
+    "ja": "豚肉・椎茸・玉子のあんかけ麺",
+    "ko": "돼지고기, 버섯, 계란면스프"
+  },
+  {
+    "zh": "榨菜肉絲麵",
+    "spec": "小",
+    "en": "Pickled Vegetable & Pork Noodle Soup",
+    "ja": "ザーサイ・豚肉細切り麺",
+    "ko": "절임채소돼지고기면"
+  },
+  {
+    "zh": "炸醬麵",
+    "spec": "小",
+    "en": "Chajang Noodle",
+    "ja": "ジャージャー麺",
+    "ko": "대만짜장면"
+  },
+  {
+    "zh": "麻醬麵",
+    "spec": "小",
+    "en": "Noodle with Sesame Sauce",
+    "ja": "ごまだれ麺",
+    "ko": "참깨소스면"
+  },
+  {
+    "zh": "雙醬麵",
+    "spec": "小",
+    "en": "Chajang Noodle with Sesame Sauce",
+    "ja": "ごまジャージャー麺",
+    "ko": "참깨소스짜장면"
+  },
+  {
+    "zh": "雞絲涼麵",
+    "spec": "小",
+    "en": "Cold Noodle with Shredded Chicken",
+    "ja": "鶏肉細切り冷やし麺",
+    "ko": "닭고기냉면"
+  },
+  {
+    "zh": "肉絲涼麵",
+    "spec": "小",
+    "en": "Cold Noodle with Pork",
+    "ja": "豚肉細切り冷やし麺",
+    "ko": "돼지고기냉면"
+  },
+  {
+    "zh": "麻辣涼麵",
+    "spec": "小",
+    "en": "Cold Noodle with Special Hot Sauce",
+    "ja": "麻辣(スパイシー)冷やし麺",
+    "ko": "매콤냉면"
+  },
+  {
+    "zh": "木須炒麵",
+    "spec": "小",
+    "en": "Pork Fried Noodle",
+    "ja": "きくらげ・豚肉細切り・卵入り焼きそば",
+    "ko": "돼지고기볶음면"
+  },
+  {
+    "zh": "三鮮炒麵",
+    "spec": "小",
+    "en": "Three Fresh Fried Noodle (w/ Shrimp, Squid, and Pork)",
+    "ja": "海老・イカ・豚肉・野菜入り焼きそば",
+    "ko": "삼선볶음면 (새우, 오징어, 돼지고기가들어간 면 요리)"
+  },
+  {
+    "zh": "蝦仁炒麵",
+    "spec": "小",
+    "en": "Shrimp Fried Noodle",
+    "ja": "海老入り焼きそば",
+    "ko": "새우볶음면"
+  },
+  {
+    "zh": "牛肉炒麵",
+    "spec": "小",
+    "en": "Beef Fried Noodle",
+    "ja": "牛肉入り焼きそば",
+    "ko": "소고기볶음면"
+  },
+  {
+    "zh": "素炒麵",
+    "spec": "小",
+    "en": "Vegetarian Fried Noodle",
+    "ja": "野菜の焼きそば (ベジタリアン)",
+    "ko": "야채볶음면"
+  },
+  {
+    "zh": "蛋炒飯",
+    "spec": "小",
+    "en": "Egg Fried Rice",
+    "ja": "卵チャーハン",
+    "ko": "계란볶음밥"
+  },
+  {
+    "zh": "肉絲蛋炒飯",
+    "spec": "小",
+    "en": "Pork Fried Rice",
+    "ja": "豚肉細切り・卵チャーハン",
+    "ko": "돼지고기계란볶음밥"
+  },
+  {
+    "zh": "牛肉蛋炒飯",
+    "spec": "小",
+    "en": "Beef Fried Rice",
+    "ja": "牛肉・卵チャーハン",
+    "ko": "소고기계란볶음밥"
+  },
+  {
+    "zh": "蝦仁蛋炒飯",
+    "spec": "小",
+    "en": "Shrimp Fried Rice",
+    "ja": "海老・卵チャーハン",
+    "ko": "새우계란볶음밥"
+  },
+  {
+    "zh": "白飯",
+    "spec": "",
+    "en": "White Rice",
+    "ja": "ご飯",
+    "ko": "밥"
+  },
+  {
+    "zh": "酸辣湯",
+    "spec": "小",
+    "en": "Hot & Sour Soup",
+    "ja": "サンラータン",
+    "ko": "산라탕"
+  },
+  {
+    "zh": "榨菜肉絲湯",
+    "spec": "小",
+    "en": "Pickled Vegetable & Pork Soup",
+    "ja": "ザーサイ・豚肉細切りスープ",
+    "ko": "절임채소돼지고기탕"
+  },
+  {
+    "zh": "青菜豆腐湯",
+    "spec": "小",
+    "en": "Tofu & Vegetable Soup",
+    "ja": "野菜・豆腐入りスープ",
+    "ko": "야채두부탕"
+  },
+  {
+    "zh": "青菜蛋花湯",
+    "spec": "小",
+    "en": "Vegetable Egg Drop Soup",
+    "ja": "野菜・卵入りスープ",
+    "ko": "야채계란탕"
+  },
+  {
+    "zh": "青菜豆腐蛋花湯",
+    "spec": "小",
+    "en": "Tofu & Vegetable Egg Drop Soup",
+    "ja": "野菜・豆腐・卵入りスープ",
+    "ko": "야채두부계란탕"
+  },
+  {
+    "zh": "三鮮湯",
+    "spec": "小",
+    "en": "Three Fresh Soup (w/ Shrimp, Squid, and Pork)",
+    "ja": "海老・イカ・豚肉･野菜入りスープ",
+    "ko": "삼선탕 (새우, 오징어, 돼지고기가들어간면요리)"
+  },
+  {
+    "zh": "玉米濃湯",
+    "spec": "小",
+    "en": "Creamy Corn Soup",
+    "ja": "コーンスープ",
+    "ko": "옥수수스프"
+  },
+  {
+    "zh": "牛肉湯",
+    "spec": "小",
+    "en": "Braised Beef Soup",
+    "ja": "牛肉煮込みスープ",
+    "ko": "소고기탕"
+  },
+  {
+    "zh": "大滷湯",
+    "spec": "小",
+    "en": "Pork, Egg, and Mushroom Soup",
+    "ja": "豚肉・椎茸・玉子入りあんかけスープ",
+    "ko": "돼지고기, 버섯, 계란탕"
+  },
+  {
+    "zh": "菜品名稱",
+    "spec": "規格",
+    "en": "英文名稱",
+    "ja": "日文名稱",
+    "ko": "韓文名稱"
+  },
+  {
+    "zh": "清蒸扁鱈",
+    "spec": "",
+    "en": "Steamed Cod",
+    "ja": "鱈の蒸し煮",
+    "ko": "대구찜"
+  },
+  {
+    "zh": "豆酥扁鱈",
+    "spec": "",
+    "en": "Steamed Cod with Fried Beans",
+    "ja": "鱈の豆鼓炒め",
+    "ko": "튀긴콩대구찜"
+  },
+  {
+    "zh": "清蒸鱸魚",
+    "spec": "",
+    "en": "Steamed Sea Bass",
+    "ja": "スズキの蒸し煮",
+    "ko": "농어찜"
+  },
+  {
+    "zh": "豆酥鱸魚",
+    "spec": "",
+    "en": "Steamed Sea Bass with Fried Beans",
+    "ja": "スズキの豆鼓炒め",
+    "ko": "튀긴콩농어찜"
+  },
+  {
+    "zh": "清炒蝦仁",
+    "spec": "小",
+    "en": "Stir Fried Shrimp",
+    "ja": "海老炒め",
+    "ko": "새우볶음"
+  },
+  {
+    "zh": "宮保蝦仁",
+    "spec": "小",
+    "en": "Kung Pao Shrimp",
+    "ja": "海老のピリ辛炒め",
+    "ko": "쿵파오새우"
+  },
+  {
+    "zh": "醋溜牛肉",
+    "spec": "小",
+    "en": "Beef with Pickled Cabbage",
+    "ja": "牛肉の酢あんかけ",
+    "ko": "식초가맛있는소고기"
+  },
+  {
+    "zh": "蔥爆牛肉",
+    "spec": "小",
+    "en": "Scallion Beef",
+    "ja": "長ネギ・牛肉炒め",
+    "ko": "파볶음소고기"
+  },
+  {
+    "zh": "宮保雞丁",
+    "spec": "小",
+    "en": "Kung Pao Chicken",
+    "ja": "鶏肉のピリ辛炒め",
+    "ko": "쿵파오치킨"
+  },
+  {
+    "zh": "醬爆雞丁",
+    "spec": "小",
+    "en": "Chicken with Bean Paste",
+    "ja": "鶏肉の甘味噌炒め",
+    "ko": "달콤한콩소스치킨"
+  },
+  {
+    "zh": "茄汁魚片",
+    "spec": "小",
+    "en": "Sweet & Sour Fish",
+    "ja": "白身魚の甘酢あんかけ",
+    "ko": "탕수어"
+  },
+  {
+    "zh": "翠玉魚片",
+    "spec": "小",
+    "en": "Fish with Spinach Sauce",
+    "ja": "白身魚のほうれん草ソース",
+    "ko": "시금치소스어"
+  },
+  {
+    "zh": "爆炒羊肚絲",
+    "spec": "小",
+    "en": "Stir Fried Lamb Tribe",
+    "ja": "羊の胃袋細切り炒め",
+    "ko": "양볶음볶음"
+  },
+  {
+    "zh": "紅油羊肚絲",
+    "spec": "小",
+    "en": "Spicy Lamb Tribe",
+    "ja": "羊の胃袋細切りラー油炒め",
+    "ko": "고추기름양볶음"
+  },
+  {
+    "zh": "糖醋里肌",
+    "spec": "小",
+    "en": "Sweet & Sour Pork Tenderloin",
+    "ja": "豚ロースの甘酢あんかけ",
+    "ko": "탕수돈육"
+  },
+  {
+    "zh": "橙汁里肌",
+    "spec": "小",
+    "en": "Orange Pork Tenderloin",
+    "ja": "豚ロースのオレンジソースかけ",
+    "ko": "마멀레이드돈육"
+  },
+  {
+    "zh": "軟炸里肌",
+    "spec": "小",
+    "en": "Deep Fried Pork Tenderloin",
+    "ja": "豚ロースの唐揚げ",
+    "ko": "돈육튀김"
+  },
+  {
+    "zh": "酸白菜牛肉",
+    "spec": "小",
+    "en": "Beef with Sour Chinese Cabbage",
+    "ja": "白菜の漬物・牛肉炒め",
+    "ko": "소금에절인양배추소고기"
+  },
+  {
+    "zh": "酸白菜肉絲",
+    "spec": "小",
+    "en": "Pork with Sour Chinese Cabbage",
+    "ja": "白菜の漬物・豚肉炒め",
+    "ko": "소금에절인양배추돈육"
+  },
+  {
+    "zh": "青椒牛肉",
+    "spec": "小",
+    "en": "Beef with Green Pepper",
+    "ja": "ピーマン・牛肉炒め",
+    "ko": "피망소고기"
+  },
+  {
+    "zh": "青椒肉絲",
+    "spec": "小",
+    "en": "Pork with Green Pepper",
+    "ja": "ピーマン・豚肉細切り炒め",
+    "ko": "피망돈육"
+  },
+  {
+    "zh": "炒三鮮",
+    "spec": "小",
+    "en": "Stir Fried Pork & Seafood",
+    "ja": "イカ・海老・豚肉・野菜炒め",
+    "ko": "삼선볶음"
+  },
+  {
+    "zh": "雞絲拉皮",
+    "spec": "小",
+    "en": "Shredded Chicken with Green Bean Sheet",
+    "ja": "鶏肉の細切りと春雨",
+    "ko": "닭고기녹두당면"
+  },
+  {
+    "zh": "客家小炒",
+    "spec": "小",
+    "en": "Hakka Stir Fry",
+    "ja": "客家炒め",
+    "ko": "객가볶음"
+  },
+  {
+    "zh": "炒箭筍",
+    "spec": "小",
+    "en": "Stir Fried Bamboo Shoot with Pork",
+    "ja": "姫竹の子炒め",
+    "ko": "죽순돈육"
+  },
+  {
+    "zh": "蝦仁豆腐",
+    "spec": "小",
+    "en": "Tofu with Shrimp",
+    "ja": "海老・豆腐の煮込み",
+    "ko": "새우두부"
+  },
+  {
+    "zh": "麻婆豆腐",
+    "spec": "小",
+    "en": "Mapo Tofu",
+    "ja": "マーボドウフ",
+    "ko": "마파두부"
+  },
+  {
+    "zh": "紅燒豆腐",
+    "spec": "小",
+    "en": "Braised Tofu with Pork & Vegetables",
+    "ja": "豆腐･野菜の醤油煮込み",
+    "ko": "훙쏘우두부"
+  },
+  {
+    "zh": "鮑菇白菜",
+    "spec": "小",
+    "en": "Chinese Cabbage with Mushroom",
+    "ja": "エリンギ・白菜の炒め",
+    "ko": "배추전복버섯볶음"
+  },
+  {
+    "zh": "拌白菜心",
+    "spec": "小",
+    "en": "Chinese Coleslaw with Peanuts & Dried Tofu",
+    "ja": "特製白菜・干し豆腐の和え物",
+    "ko": "건두부땅콩샐러드"
+  },
+  {
+    "zh": "香梗牛肉絲",
+    "spec": "小",
+    "en": "Beef with Cilantro",
+    "ja": "パクチー・牛肉細切り炒め",
+    "ko": "고수소고기"
+  },
+  {
+    "zh": "椒鹽牛肉",
+    "spec": "小",
+    "en": "Deep Fried Beef",
+    "ja": "山椒と塩味の牛肉",
+    "ko": "소고기튀김"
+  },
+  {
+    "zh": "合菜戴帽",
+    "spec": "小",
+    "en": "Stir Fry Under Egg",
+    "ja": "肉と野菜炒め卵焼きのせ",
+    "ko": "계란말이를얹은볶음채소류"
+  },
+  {
+    "zh": "蔥花蛋",
+    "spec": "小",
+    "en": "Scallion Egg",
+    "ja": "長ネギ入り卵焼き",
+    "ko": "파계란"
+  },
+  {
+    "zh": "菜脯蛋",
+    "spec": "小",
+    "en": "Egg with Preserved Radish",
+    "ja": "切り干し大根入り卵焼き",
+    "ko": "절인말린무계란"
+  },
+  {
+    "zh": "蝦仁炒蛋",
+    "spec": "小",
+    "en": "Egg with Shrimp",
+    "ja": "エビ入り卵焼き",
+    "ko": "새우계란"
+  },
+  {
+    "zh": "豆乾肉絲",
+    "spec": "小",
+    "en": "Dried Tofu with Pork",
+    "ja": "干し豆腐と豚肉の細切り炒め",
+    "ko": "건두부돈육"
+  },
+  {
+    "zh": "炒高麗菜",
+    "spec": "小",
+    "en": "Stir Fried Cabbage",
+    "ja": "キャベツ炒め",
+    "ko": "양배추볶음"
+  },
+  {
+    "zh": "炒菠菜",
+    "spec": "小",
+    "en": "Stir Fried Spinach",
+    "ja": "ほうれん草炒め",
+    "ko": "시금치볶음"
+  },
+  {
+    "zh": "炒大豆苗",
+    "spec": "小",
+    "en": "Stir Fried Pea Leaf",
+    "ja": "豆苗炒め",
+    "ko": "완두콩잎볶음"
+  },
+  {
+    "zh": "炒大陸妹",
+    "spec": "小",
+    "en": "Stir Fried Fushan Lettuce",
+    "ja": "レタス炒め",
+    "ko": "상추볶음"
+  },
+  {
+    "zh": "炒地瓜葉",
+    "spec": "小",
+    "en": "Stir Fried Sweet Potato Leaf",
+    "ja": "サツマイモの葉炒め",
+    "ko": "고구마잎볶음"
+  }
+]

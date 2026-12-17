@@ -1,4 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
+import { getLang, t } from "./i18n";
+
+function glue(text) {
+  return String(text)
+    .replaceAll("QR Code", "QR\u00A0Code")
+    .replaceAll("New Year's", "New\u00A0Year's")
+    .replaceAll("New Year", "New\u00A0Year");
+}
 
 export const DELIVERY_URL = "https://dongmen-shop.web.app/?type=delivery";
 export const PICKUP_URL = "https://dongmen-shop.web.app/?type=pickup";
@@ -15,9 +23,9 @@ function ArrowIcon() {
 export function DeliveryCny() {
   return (
     <div className="cny-delivery delivery-entry">
-      <div className="cny-label"><span>春節宅配</span></div>
+      <div className="cny-label"><span>{t("delivery.cnyLabel")}</span></div>
       <a className="btn-primary delivery-cta" href={DELIVERY_URL} target="_blank" rel="noopener noreferrer">
-        <span>前往宅配訂購</span>
+        <span>{t("delivery.cta")}</span>
         <ArrowIcon />
       </a>
     </div>
@@ -28,12 +36,12 @@ export function TakeoutCards() {
   return (
     <div className="takeout-cards">
       <a className="order-card qr-card" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
-        <span className="qr"><img src="/images/takeout-qrcode.png" alt="外帶自取QRcode" /></span>
-        <span className="btn-primary card-btn"><span>點我線上點餐</span><span className="chev" aria-hidden="true">›</span></span>
+        <span className="qr"><img src="/images/takeout-qrcode.png" alt={t("takeout.qrAlt")} /></span>
+        <span className="btn-primary card-btn"><span>{t("takeout.order")}</span><span className="chev" aria-hidden="true">›</span></span>
       </a>
       <a className="order-card qr-card cny-card cny-pickup" href={PICKUP_URL} target="_blank" rel="noopener noreferrer">
-        <span className="qr"><img src="/images/cny-pickup-qr.png" alt="除夕自取預訂 QR Code" /></span>
-        <span className="btn-primary card-btn"><span>點我除夕自取預訂</span><span className="chev" aria-hidden="true">›</span></span>
+        <span className="qr"><img src="/images/cny-pickup-qr.png" alt={t("takeout.pickupAlt")} /></span>
+        <span className="btn-primary card-btn"><span>{t("takeout.pickupBtn")}</span><span className="chev" aria-hidden="true">›</span></span>
       </a>
     </div>
   );
@@ -53,7 +61,7 @@ export function CnyNews() {
 
   return (
     <section className="news news--top">
-      <h2 className="sec-title">最新消息</h2>
+      <h2 className="sec-title">{t("news.title")}</h2>
       <div
         className="news-carousel"
         onMouseEnter={() => setPaused(true)}
@@ -76,53 +84,71 @@ export function CnyNews() {
         <div className="news-viewport">
           <div className={"news-item news-item--orig cny-news" + (slide === 0 ? " is-active" : "")} aria-hidden={slide !== 0}>
             <p className="news__text">
-              <span>春節宅配・除夕自取 開放預訂</span>
-              <span>
-                <span className="m-line">春節宅配線上訂購現已開放，</span>
-                <span className="m-line">滿＄2200 免運，未滿酌收運費＄250。</span>
-              </span>
-              <span>
-                <span className="m-line">除夕當天也可線上預訂自取，</span>
-                <span className="m-line">歡迎提早下單。</span>
-              </span>
+              {getLang() === "zh" ? (
+                <>
+                  <span>春節宅配・除夕自取 開放預訂</span>
+                  <span>
+                    <span className="m-line">春節宅配線上訂購現已開放，</span>
+                    <span className="m-line">滿＄2200 免運，未滿酌收運費＄250。</span>
+                  </span>
+                  <span>
+                    <span className="m-line">除夕當天也可線上預訂自取，</span>
+                    <span className="m-line">歡迎提早下單。</span>
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="news__flow">{glue(t("news.cnyTitle"))}</span>
+                  <span className="news__flow">{glue(t("news.cnyBody"))}</span>
+                </>
+              )}
             </p>
             <div className="news-card__actions">
               <a className="btn-primary news-cta" href={DELIVERY_URL} target="_blank" rel="noopener noreferrer">
-                <span>春節宅配</span>
+                <span>{t("news.btnDelivery")}</span>
                 <ArrowIcon />
               </a>
               <a className="btn-primary news-cta" href={PICKUP_URL} target="_blank" rel="noopener noreferrer">
-                <span>除夕自取</span>
+                <span>{t("news.btnPickup")}</span>
                 <ArrowIcon />
               </a>
             </div>
           </div>
           <div className={"news-item news-item--orig" + (slide === 1 ? " is-active" : "")} aria-hidden={slide !== 1}>
             <p className="news__text">
-              <span>
-                <span className="m-line">外帶自取 QR Code </span>
-                <span className="m-line">訂餐服務正式上線</span>
-              </span>
-              <span>
-                <span className="m-line">即日起可透過外帶自取頁面內 </span>
-                <span className="m-line">QR Code 連結點餐自取</span>
-              </span>
-              <span>
-                <span className="m-line">如希望較快取餐，仍可於營業時間</span>
-                <span className="m-line">來電訂餐，我們很樂意為您協助安排</span>
-              </span>
+              {getLang() === "zh" ? (
+                <>
+                  <span>
+                    <span className="m-line">外帶自取 QR Code </span>
+                    <span className="m-line">訂餐服務正式上線</span>
+                  </span>
+                  <span>
+                    <span className="m-line">即日起可透過外帶自取頁面內 </span>
+                    <span className="m-line">QR Code 連結點餐自取</span>
+                  </span>
+                  <span>
+                    <span className="m-line">如希望較快取餐，仍可於營業時間</span>
+                    <span className="m-line">來電訂餐，我們很樂意為您協助安排</span>
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="news__flow">{glue(t("news.qrTitle"))}</span>
+                  <span className="news__flow">{glue(t("news.qrBody"))}</span>
+                </>
+              )}
             </p>
             <div className="news-card__actions news-card__actions--one">
               <a className="btn-primary news-cta" href={ORDER_URL} target="_blank" rel="noopener noreferrer">
-                <span>外帶自取</span>
+                <span>{t("news.btnTakeout")}</span>
                 <ArrowIcon />
               </a>
             </div>
           </div>
         </div>
-        <div className="news-dots" role="tablist" aria-label="最新消息">
-          <button type="button" role="tab" className={slide === 0 ? "is-on" : ""} aria-label="春節宅配與除夕自取" aria-selected={slide === 0} onClick={() => setSlide(0)} />
-          <button type="button" role="tab" className={slide === 1 ? "is-on" : ""} aria-label="外帶自取 QR Code 訂餐" aria-selected={slide === 1} onClick={() => setSlide(1)} />
+        <div className="news-dots" role="tablist" aria-label={t("news.title")}>
+          <button type="button" role="tab" className={slide === 0 ? "is-on" : ""} aria-label={t("aria.newsCny")} aria-selected={slide === 0} onClick={() => setSlide(0)} />
+          <button type="button" role="tab" className={slide === 1 ? "is-on" : ""} aria-label={t("aria.newsQr")} aria-selected={slide === 1} onClick={() => setSlide(1)} />
         </div>
       </div>
     </section>

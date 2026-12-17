@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "Dongmen Dumpling Restaurant",
+    "description": "Dongmen Dumpling Restaurant in Taipei. Dumplings and pot stickers, with delivery and takeout."
+  },
+  "name": "Dongmen Dumpling Restaurant",
+  "nav": {
+    "history": "Our Story",
+    "food": "The Menu",
+    "delivery": "Delivery",
+    "takeout": "Takeout"
+  },
+  "lang": {
+    "zh": "中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어",
+    "label": "Language"
+  },
+  "aria": {
+    "home": "Dongmen Dumpling Restaurant, home",
+    "menu": "Menu",
+    "menuClose": "Close menu",
+    "nav": "Main menu",
+    "maps": "Google Maps",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "email": "Email",
+    "zoom": "Enlarge",
+    "close": "Close",
+    "lightbox": "Enlarged view",
+    "newsCny": "Lunar New Year delivery and New Year's Eve pickup",
+    "newsQr": "Takeout QR ordering"
+  },
+  "footer": {
+    "contact": "Contact",
+    "hours": "Hours",
+    "links": "Links",
+    "copyright": "Dongmen Dumpling Restaurant © All rights reserved.",
+    "logoAlt": "Dongmen Dumpling Restaurant"
+  },
+  "hours": {
+    "monThu": "Mon–Thu",
+    "fri": "Fri",
+    "satSun": "Sat–Sun"
+  },
+  "home": {
+    "aboutTitle": "About Dongmen",
+    "aboutBody": "One evening in 1961, at the corner of Xinyi Road and Jinshan South Road in Taipei, a father and son pushed a battered wooden cart down the street. The creak of the wheels turned heads, and the young man, still new to the work, kept his eyes lowered. That was their first day in business, and the day Dongmen Dumpling Restaurant was born. More than sixty years on, a taste that started on the sidewalk has become a memory many people never quite let go of.",
+    "more": "Read more",
+    "foodTitle": "The Menu",
+    "foodBody1": "Dongmen has been at this for a long time, with one aim: the most honest, most satisfying food we can make. We keep the cooking simple so the flavor stays true. From choosing ingredients to folding each dumpling and sending it to the table, the care is in the details. We want everyone who walks in to feel at home in a familiar taste.",
+    "foodBody2": "We keep refining the small things so the classics taste the same, visit after visit. Dumplings, pot stickers, and the home-style dishes are made from fresh ingredients and unhurried work. Come in, take your time with the menu, and share a flavor that has lasted."
+  },
+  "history": {
+    "title": "Our Story",
+    "p1": "One evening in 1961, at the corner of Xinyi Road and Jinshan South Road in Taipei, a father and son pushed a battered wooden cart down the street. The creak of the wheels turned heads, and the young man, still new to the work, kept his eyes lowered. That was their first day in business, and the day Dongmen Dumpling Restaurant was born. More than sixty years have passed.",
+    "p2": "Day by day, the flour went from less than half a bag to two, then three. The elder owner retired. A new daughter-in-law joined the shop, and the young couple greeted guests from morning to night. Word of mouth did the rest. The old cart finally gave out. In 1968 the restaurant moved to its present address. The owner studied the flavors of his Shandong hometown and worked them into the menu: one dumpling, then two, then three, and later steamed dumplings and pot stickers. Business grew with every year.",
+    "p3": "The elders still tell a story about how busy it was. At midnight, when the apprentice hurried to put up the shop boards and close, a late guest would come running: “Don’t close! Wait for me!” The two of them would argue across the doorway. In those years, when eating out was not easy, it happened almost every night. The guest always won, and the apprentice always caught an earful. Fourteen or fifteen hours a day at the rolling pin will do that. In what felt like a moment, the young owner had a full head of white hair.",
+    "p4": "At 65, before heart surgery, he called his youngest son over, handed him the keys to the restaurant, and went carefully through how the place should be run. That was the second handover, and the third owner of Dongmen."
+  },
+  "menu": {
+    "title": "The Menu",
+    "note": "* For more dishes and seasonal specials, see the takeout page *",
+    "alt1": "Menu, page one",
+    "alt2": "Menu, page two",
+    "zoom": "Enlarge"
+  },
+  "delivery": {
+    "title": "Delivery",
+    "intro": "We deliver frozen dumplings, frozen scallion pancakes, hot pots, and more. To order, email or call us.",
+    "free": "* Free delivery on orders of ＄2200 or more; a ＄250 fee applies below that *",
+    "note": "* For other items by delivery, please call *",
+    "alt": "Delivery price list",
+    "cnyLabel": "New Year delivery",
+    "cta": "Order delivery"
+  },
+  "takeout": {
+    "title": "Takeout",
+    "call": "If you are short on time, call and we will have your order ready.",
+    "order": "Order online",
+    "pickupTitle": "Lunar New Year · New Year's Eve pickup",
+    "pickupBtn": "Reserve New Year's Eve pickup",
+    "qrAlt": "Takeout QR code",
+    "pickupAlt": "New Year's Eve pickup QR code"
+  },
+  "news": {
+    "title": "News",
+    "cnyTitle": "New Year delivery and New Year's Eve pickup are open",
+    "cnyBody": "Lunar New Year delivery is open to order. Delivery is free from ＄2200; below that, the fee is ＄250. New Year's Eve pickup can be reserved online. Order ahead.",
+    "qrTitle": "Takeout ordering by QR Code is now open",
+    "qrBody": "You can order takeout from the QR Code on the takeout page. If you need it sooner, call during opening hours and we will help arrange it.",
+    "btnDelivery": "New Year delivery",
+    "btnPickup": "New Year's Eve pickup",
+    "btnTakeout": "Takeout"
+  }
+}

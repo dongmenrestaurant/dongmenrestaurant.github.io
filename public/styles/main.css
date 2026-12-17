@@ -8,6 +8,7 @@
 @import url("mobile.css");
 @import url("desktop.css");
 @import url("cny.css");
+@import url("i18n.css");
 
 * {
   box-sizing: border-box;

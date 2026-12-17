@@ -4,6 +4,7 @@ import "./App.css";
 import React, { useEffect, useState } from 'react'
 import MobileView from "./MobileView";
 import DesktopView from "./DesktopView";
+import { applyHead, pageFromHash, rememberPage, t } from "./i18n";
 
 class App extends React.Component {
 
@@ -11,7 +12,7 @@ class App extends React.Component {
     super(props);
 
     this.state = {
-      currentPage: "homepage",
+      currentPage: pageFromHash(),
       hideLoadingPage: false,
       showHomepage: false,
       menuOpen: false,
@@ -31,6 +32,7 @@ class App extends React.Component {
     };
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("pageshow", this.onPageShow);
+    applyHead();
     this.startOpeningAnimation();
   }
 
@@ -486,6 +488,7 @@ class App extends React.Component {
             onNavigate={(next) => {
               const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
               window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+              rememberPage(next);
               this.setState({ currentPage: next, menuOpen: false });
             }}
             onOpenLightbox={(src) => this.openLightbox(src)}
@@ -499,6 +502,7 @@ class App extends React.Component {
             onNavigate={(page) => {
               const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
               window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+              rememberPage(page);
               this.setState({ currentPage: page, menuOpen: false });
             }}
             onOpenLightbox={(src) => this.openLightbox(src)}
@@ -510,7 +514,7 @@ class App extends React.Component {
               className="lightbox"
               role="dialog"
               aria-modal="true"
-              aria-label="放大圖片"
+              aria-label={t("aria.lightbox")}
               onClick={() => this.setState({ lightboxSrc: null })}
             >
               <button
