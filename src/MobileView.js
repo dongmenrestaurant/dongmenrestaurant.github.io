@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { CnyNews, DeliveryCny, TakeoutCards } from "./cny";
 import { getLang, t } from "./i18n";
 import LangSwitch from "./i18n/LangSwitch";
+import PriceTable from "./PriceTable";
 
 const MAPS = "https://maps.app.goo.gl/CqFkUW5v8ETERUJT6";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=100064091051137&mibextid=PtKPJ9";
@@ -259,7 +260,7 @@ export default function MobileView({ page, menuOpen, onToggleMenu, onNavigate, o
               <div className="free">{t("delivery.free")}</div>
             )}
             <div className="sheet-whole">
-              <Enlarge src="/images/deliveryprices.jpg" alt={t("delivery.alt")} onOpen={onOpenLightbox} />
+              <PriceTable />
             </div>
             <p className="price-note">{t("delivery.note")}</p>
           </div>

@@ -72,9 +72,9 @@ h1,h2,h3,p,figure{margin:0}
 
 /* ---------- 標題（全站同一條毛筆線：寬 150／高 8，與字數無關） ---------- */
 .sec-title,.page-title{position:relative;font-family:var(--brush);font-weight:700;color:var(--ink);line-height:1.15;letter-spacing:.06em}
-.sec-title{display:inline-block;font-size:52px;padding-bottom:calc(var(--ul-gap) + var(--ul-h));margin-bottom:34px}
+.sec-title{display:inline-block;font-size:52px;padding-bottom:0;line-height:1.28;margin-bottom:34px}
 .sec-title::after,.page-title::after{content:"";position:absolute;bottom:0;width:var(--ul-w);height:var(--ul-h);background:linear-gradient(90deg,rgba(38,38,38,.9),rgba(38,38,38,.5) 70%,transparent);clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
-.sec-title::after{left:0}
+.sec-title::after{position:relative;display:block;left:0;bottom:auto;margin-top:var(--ul-gap)}
 .page-title{text-align:center;font-size:68px;text-indent:.06em;padding-bottom:calc(var(--ul-gap) + var(--ul-h));margin:-34px auto 0;text-shadow:0 0 18px var(--paper),0 0 6px var(--paper)}
 .page-title::after{left:50%;margin-left:calc(var(--ul-w) / -2)}
 .page-top{position:relative}
@@ -98,7 +98,7 @@ h1,h2,h3,p,figure{margin:0}
 .row__photo img{width:100%;height:100%;object-fit:cover}
 .news{margin-top:96px;padding:0 var(--pad) 88px;text-align:center}
 .news .sec-title{display:block;width:max-content;margin:0 auto 30px;text-indent:.06em}
-.news .sec-title::after{left:50%;margin-left:calc(var(--ul-w) / -2)}
+.news .sec-title::after{left:auto;margin-left:auto;margin-right:auto}
 .news__text{font-size:20px;line-height:2;color:var(--paper-ink)}
 .news__text span{display:block}
 .news__text span:first-child{font-weight:700;font-size:22px;color:var(--paper-ink);margin-bottom:6px}

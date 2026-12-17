@@ -215,8 +215,8 @@ body.menu-open{overflow:hidden}
 
 /* 1. 大標題毛筆底線：全站固定寬度、固定相對位置（與字數無關） */
 .sec-title,.page-title{--ul-w:132px;--ul-h:7px;--ul-gap:10px}
-.sec-title{padding-bottom:calc(var(--ul-gap) + var(--ul-h))}
-.sec-title::after{left:0;right:auto;width:var(--ul-w);height:var(--ul-h);bottom:0}
+.sec-title{padding-bottom:0;line-height:1.28}
+.sec-title::after{position:relative;display:block;left:0;right:auto;bottom:auto;width:var(--ul-w);height:var(--ul-h);margin-top:var(--ul-gap)}
 .page-title::after{width:var(--ul-w);height:var(--ul-h);margin-top:var(--ul-gap)}
 
 /* 2. 置中：文字有字距時，尾端字距會讓內容偏左，用同寬 padding/text-indent 補回 */
