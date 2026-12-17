@@ -4,6 +4,7 @@ import "./App.css";
 import React, { useEffect, useState } from 'react'
 import MobileView from "./MobileView";
 import DesktopView from "./DesktopView";
+import { applyHead, pageFromHash, rememberPage, t } from "./i18n";
 
 class App extends React.Component {
 
@@ -11,7 +12,7 @@ class App extends React.Component {
     super(props);
 
     this.state = {
-      currentPage: "homepage",
+      currentPage: pageFromHash(),
       hideLoadingPage: false,
       showHomepage: false,
       menuOpen: false,
@@ -31,6 +32,7 @@ class App extends React.Component {
     };
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("pageshow", this.onPageShow);
+    applyHead();
     this.startOpeningAnimation();
   }
 
@@ -202,17 +204,17 @@ class App extends React.Component {
 
   <div className="row">
     <span className="day">一～四</span>
-    <span className="time">：11:00--14:00 17:00--20:40</span>
+    <span className="time">：11:00–14:00 17:00–20:40</span>
   </div>
 
   <div className="row">
     <span className="day">五</span>
-    <span className="time">：11:00--14:00 17:00--21:00</span>
+    <span className="time">：11:00–14:00 17:00–21:00</span>
   </div>
 
   <div className="row">
     <span className="day">六～日</span>
-    <span className="time">：11:00--14:30 17:00--21:00</span>
+    <span className="time">：11:00–14:30 17:00–21:00</span>
   </div>
 </div>
 
@@ -334,15 +336,15 @@ class App extends React.Component {
             民國50年的某個傍晚，在台北信義路跟金山南路街口，一對父子正緩緩推著一臺破舊的木製攤車，一路嘰嘎的車輪聲引來了路人的注意，生澀的年輕人不好意思把頭壓得更低了！今日是他們開張的第一天，也是東門餃子館的誕生日，算算看至今已有60餘個寒暑！
           </div>
           <div>
-            日子一天天過去，店裡面用的麵粉從一天不到半包慢慢變成兩包，三包，老老闆也退休了，換上剛過門的媳婦，小老闆帶著新婚妻子忙碌的招呼往來的客人，口碑在人來人往中慢慢的傳遞開來，原來的攤車早已經不堪使用！終於在民國57年遷到餃子館現址，在老闆細心研究並參考山東老家道地的口味，水餃從1種 2種 3種，到現在有了蒸餃，鍋貼，生意是一天比一天好。
+            日子一天天過去，店裡面用的麵粉從一天不到半包慢慢變成兩包，三包，老老闆也退休了，換上剛過門的媳婦，小老闆帶著新婚妻子忙碌地招呼往來的客人，口碑在人來人往中慢慢地傳遞開來，原來的攤車早已經不堪使用！終於在民國57年遷到餃子館現址，在老闆細心研究並參考山東老家道地的口味，水餃從1種 2種 3種，到現在有了蒸餃，鍋貼，生意是一天比一天好。
           </div>
           <img className="aboutus-paragraph-image" src="/images/aboutus1.jpg"/>
           <img className="aboutus-paragraph-image" src="/images/aboutus2.jpg"/>
           <div>
-            還記得老人家們提起當年的小故事，有一則是形容當時的生意，ㄧ到晚上12點下班時間，小學徒趕忙跑去上門板，準備打烊，而晚到的客人邊跑邊喊“別關門！別關門！等我啊～”，兩人在門裡門外爭執的畫面，在當年外食不方便的年代，可是天天上演的。想當然爾，每次都是客人贏了，而小學徒不免要唉上老闆的一頓罵，也別怪小學徒不懂人情，一天十四.五個鐘頭不停的擀水餃皮，實在是令人吃不消啊！一晃眼，年輕的老闆也變成了滿頭華髮的老人家了。
+            還記得老人家們提起當年的小故事，有一則是形容當時的生意，一到晚上12點下班時間，小學徒趕忙跑去上門板，準備打烊，而晚到的客人邊跑邊喊“別關門！別關門！等我啊～”，兩人在門裡門外爭執的畫面，在當年外食不方便的年代，可是天天上演的。想當然爾，每次都是客人贏了，而小學徒不免要唉上老闆的一頓罵，也別怪小學徒不懂人情，一天十四、五個鐘頭不停的擀水餃皮，實在是令人吃不消啊！一晃眼，年輕的老闆也變成了滿頭華髮的老人家了。
           </div>
           <div className="aboutus-full-line">
-            在他老人家65歲，準備作心臟手術前，他把小兒子叫到跟前，把掌管餃子館的鑰匙交給了他，並仔細訓示經營之道，這是第二次交接也是餃子館第三任的老闆。
+            在他老人家65歲，準備做心臟手術前，他把小兒子叫到跟前，把掌管餃子館的鑰匙交給了他，並仔細訓示經營之道，這是第二次交接也是餃子館第三任的老闆。
           </div>
           <img className="aboutus-paragraph-image" src="/images/aboutus3.jpg"/>
           <img className="aboutus-paragraph-image" src="/images/aboutus4.jpg"/>
@@ -384,7 +386,7 @@ class App extends React.Component {
 
     const deliveryInfoBody = (
       <div className="deliveryinfo-body">
-        <img className="deliveryinfo-image" src="/images/deliveryinfobanner.jpg"/>
+        <img className="deliveryinfo-image" src="/images/deliveryinfobanner_r2.jpg"/>
         <div className="deliveryinfo-description">
           <div className="deliveryinfo-title">
             外送資訊
@@ -403,7 +405,7 @@ class App extends React.Component {
             <br/>
             如有訂購需求請來信或來電告知
             <br/><br/>
-            * 宅配金額滿＄2200，可享免運費優惠；未滿酌收運費＄250 *
+            * 宅配金額滿$2200，可享免運費優惠；未滿酌收運費$250 *
           </div>
           <div className="deliveryinfo-price">
             <img
@@ -486,6 +488,7 @@ class App extends React.Component {
             onNavigate={(next) => {
               const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
               window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+              rememberPage(next);
               this.setState({ currentPage: next, menuOpen: false });
             }}
             onOpenLightbox={(src) => this.openLightbox(src)}
@@ -499,6 +502,7 @@ class App extends React.Component {
             onNavigate={(page) => {
               const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
               window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+              rememberPage(page);
               this.setState({ currentPage: page, menuOpen: false });
             }}
             onOpenLightbox={(src) => this.openLightbox(src)}
@@ -510,7 +514,7 @@ class App extends React.Component {
               className="lightbox"
               role="dialog"
               aria-modal="true"
-              aria-label="放大圖片"
+              aria-label={t("aria.lightbox")}
               onClick={() => this.setState({ lightboxSrc: null })}
             >
               <button
