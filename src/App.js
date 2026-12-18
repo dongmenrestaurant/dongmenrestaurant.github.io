@@ -86,7 +86,7 @@ class App extends React.Component {
         }, 1500),
       ];
     };
-    const mobile = window.matchMedia("(max-width: 768px)").matches;
+    const mobile = window.matchMedia("(max-width: 1024px)").matches;
     if (!mobile) {
       arm();
       return;

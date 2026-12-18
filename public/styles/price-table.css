@@ -1,4 +1,4 @@
-/* 宅配價目表。疊在網站樣式之後。手機斷點沿用全站 768px。 */
+/* 宅配價目表。疊在網站樣式之後。直式版面（含平板）到 1024px 用單欄，桌面從 1025px 起兩欄。 */
 :root{
   --pt-ink:#3B2A20;
   --pt-ink-on:#FFF8EC;
@@ -62,7 +62,7 @@
   .pt thead th{letter-spacing:.16em;text-indent:.16em}
   :lang(en) .pt thead th{letter-spacing:.04em;text-indent:.04em}
 }
-@media (max-width:768px){
+@media (max-width:1024px){
   .pt-wrap{margin:30px 0 0;width:100%}
   .pt-grid{grid-template-columns:1fr;gap:20px}
   .pt col.c-item,.pt--sets col.c-item{width:56%}

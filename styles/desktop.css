@@ -1,4 +1,4 @@
-/* 電腦版 desktop-v1。只在寬度 769px 以上套用。手機版沿用 mobile.css。 */
+/* 電腦版 desktop-v1。只在寬度 1025px 以上套用。1024px 以下沿用 mobile.css 的直式版面。 */
 @font-face{
   font-family:"Noto Sans TC";
   font-style:normal;
@@ -9,7 +9,7 @@
 }
 .d-root,.dsplash{display:none}
 
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
   .loadingpage-image,
   .fade-in > .navbar,
   .fade-in > .homepage-body,
@@ -211,7 +211,27 @@ h1,h2,h3,p,figure{margin:0}
   }
   .d-page{animation:d-page-in 300ms ease}
   @keyframes d-page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .footer-in > *,
+  .row > *,
+  .history .hrow > *,
+  .history .hpair > *{min-width:0}
+  .d-root,.site-header,.site-footer{max-width:100%}
+  /* 1025–1279：導覽字距與頁尾欄距收一點，避免日文導覽或三欄頁尾超出視窗。 */
+  @media (max-width: 1279px){
+    .nav{gap:28px}
+    .nav__a{font-size:20px}
+    .brand img{height:40px}
+    .row{gap:40px}
+    .footer-in{gap:24px}
+    .footer-col--r{width:auto}
+    .social{margin-left:0;margin-right:0}
+    .site-header{padding-left:28px;padding-right:28px}
+    .site-footer{padding-left:28px;padding-right:28px}
+    .history .hrow,.history .hpair{gap:40px}
+    .page-title{font-size:56px}
+    .sec-title{font-size:44px}
+  }
 }
-@media (min-width: 769px) and (prefers-reduced-motion: reduce){
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce){
   .d-page,.dsplash,.dsplash.splash--out{animation:none !important;transition:none !important}
 }
