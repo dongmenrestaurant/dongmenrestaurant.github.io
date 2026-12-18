@@ -6,6 +6,24 @@ import MobileView from "./MobileView";
 import DesktopView from "./DesktopView";
 import { applyHead, pageFromHash, rememberPage, t } from "./i18n";
 
+function resetPageScroll() {
+  const zero = (node) => {
+    if (!node) return;
+    node.scrollTop = 0;
+    node.scrollLeft = 0;
+  };
+  window.scrollTo(0, 0);
+  zero(document.scrollingElement);
+  zero(document.documentElement);
+  zero(document.body);
+  const nodes = document.body.querySelectorAll("*");
+  for (let i = 0; i < nodes.length; i += 1) {
+    const node = nodes[i];
+    if (node.closest && node.closest(".lightbox, .splash, .dsplash")) continue;
+    if (node.scrollTop || node.scrollLeft) zero(node);
+  }
+}
+
 class App extends React.Component {
 
   constructor(props) {
@@ -32,8 +50,25 @@ class App extends React.Component {
     };
     window.addEventListener("keydown", this.onKeyDown);
     window.addEventListener("pageshow", this.onPageShow);
+    document.documentElement.style.overflowAnchor = "none";
     applyHead();
     this.startOpeningAnimation();
+  }
+
+  scheduleScrollReset() {
+    const generation = (this._scrollGeneration || 0) + 1;
+    this._scrollGeneration = generation;
+    const run = () => {
+      if (this._unmounted || this._scrollGeneration !== generation) return;
+      resetPageScroll();
+    };
+    run();
+    window.requestAnimationFrame(() => {
+      run();
+      window.requestAnimationFrame(run);
+    });
+    window.setTimeout(run, 0);
+    window.setTimeout(run, 60);
   }
 
   startOpeningAnimation() {
@@ -75,10 +110,14 @@ class App extends React.Component {
     splashImage.addEventListener("error", go, { once: true });
   }
 
-  componentDidUpdate() {
+  componentDidUpdate(prevProps, prevState) {
     document.body.classList.toggle("menu-open", this.state.menuOpen);
     document.body.classList.toggle("lightbox-open", !!this.state.lightboxSrc);
     document.body.style.overflow = (this.state.menuOpen || this.state.lightboxSrc) ? "hidden" : "";
+    if (prevState.currentPage !== this.state.currentPage) {
+      void document.body.offsetHeight;
+      this.scheduleScrollReset();
+    }
   }
 
   componentWillUnmount() {
@@ -101,8 +140,6 @@ class App extends React.Component {
     };
 
     const navigateToAboutUsPage = () => {
-      window.scroll({top: 0, left: 0, behavior: 'smooth' });
-
       this.setState({
         currentPage: "aboutus",
         menuOpen: false,
@@ -110,8 +147,6 @@ class App extends React.Component {
     }
 
     const navigateToHomepage = () => {
-      window.scroll({top: 0, left: 0, behavior: 'smooth' });
-
       this.setState({
         currentPage: "homepage",
         menuOpen: false,
@@ -119,8 +154,6 @@ class App extends React.Component {
     }
 
     const navigateToMenuPage = () => {
-      window.scroll({top: 0, left: 0, behavior: 'smooth' });
-
       this.setState({
         currentPage: "menu",
         menuOpen: false,
@@ -128,8 +161,6 @@ class App extends React.Component {
     }
 
     const navigateToDeliveryInfoPage = () => {
-      window.scroll({top: 0, left: 0, behavior: 'smooth' });
-
       this.setState({
         currentPage: "deliveryinfo",
         menuOpen: false,
@@ -137,8 +168,6 @@ class App extends React.Component {
     }
 
     const navigateToContactUsPage = () => {
-      window.scroll({top: 0, left: 0, behavior: 'smooth' });
-
       this.setState({
         currentPage: "contactus",
         menuOpen: false,
@@ -486,8 +515,6 @@ class App extends React.Component {
           <DesktopView
             page={this.state.currentPage}
             onNavigate={(next) => {
-              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
               rememberPage(next);
               this.setState({ currentPage: next, menuOpen: false });
             }}
@@ -500,8 +527,6 @@ class App extends React.Component {
             menuOpen={this.state.menuOpen}
             onToggleMenu={() => this.setState({ menuOpen: !this.state.menuOpen })}
             onNavigate={(page) => {
-              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              window.scroll({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
               rememberPage(page);
               this.setState({ currentPage: page, menuOpen: false });
             }}
