@@ -24,7 +24,8 @@ function buildDir() {
 }
 
 function prefixOf(html) {
-  return html.includes("/preview/") ? "/preview" : "";
+  const match = html.match(/\/preview(?:-[a-z0-9]+)?\//);
+  return match ? match[0].replace(/\/$/, "") : "";
 }
 
 function hrefFor(prefix, code) {

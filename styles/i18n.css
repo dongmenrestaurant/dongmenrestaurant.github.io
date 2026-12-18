@@ -149,7 +149,7 @@ html[lang="ko"] .card-btn{
 .news-cta,.card-btn{min-width:0}
 .news-cta>span,.card-btn>span:first-child{text-align:center}
 
-@media (max-width:768px){
+@media (max-width:1024px){
   .news--top .cny-news .news__text>span.news__flow,
   .news--top .news__text>span.news__flow{
     display:block;
@@ -177,7 +177,7 @@ html[lang="ko"] .card-btn{
   html[lang="ko"] .news-cta{flex:1 1 auto;width:100%}
 }
 
-@media (min-width:769px){
+@media (min-width:1025px){
   .news--top .news__text>span.news__flow{display:block;white-space:normal}
   .news--top .news__text>span.news__flow:first-child{font-weight:700;margin-bottom:8px}
   html[lang="en"] .news--top .news__text>span.news__flow,

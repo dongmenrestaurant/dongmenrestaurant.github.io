@@ -56,7 +56,7 @@
 }
 .m-root .social a:active,.d-root .social a:active,.m-root .footer-tel:active,.d-root .footer-tel:active,.m-root .footer-mail:active,.d-root .footer-mail:active{color:#2C1F17;transform:scale(.9);opacity:1}
 
-@media (max-width:768px){
+@media (max-width:1024px){
   .delivery-entry{margin-top:4px}
   .cny-label{font-size:26px}
   .delivery-cta{width:100%;min-height:64px;font-size:23px}
@@ -73,7 +73,7 @@
   .takeout .tel-btn--takeout{margin-top:22px}
 }
 
-@media (min-width:769px){
+@media (min-width:1025px){
   .delivery-entry{margin:0 auto}
   .cny-label{font-size:30px;margin-bottom:16px}
   .delivery-cta{width:460px;max-width:100%;min-height:72px;font-size:26px}
@@ -97,4 +97,12 @@
 @media (prefers-reduced-motion: reduce){
   .btn-primary,.tel-btn.tel-btn--takeout,.social a,.footer-tel,.footer-mail{transition:none}
   .btn-primary:active,.tel-btn.tel-btn--takeout:active,.social a:active,.footer-tel:active,.footer-mail:active{transform:none}
+}
+
+/* 較寬的平板仍是直式版面，外帶兩張卡片並排，避免中間空一大片。 */
+@media (min-width: 900px) and (max-width: 1024px){
+  .takeout-cards{flex-direction:row;align-items:stretch;justify-content:center;gap:28px;margin-top:48px}
+  .order-card{flex:1 1 0;width:auto;max-width:400px}
+  .takeout-cards .qr,.takeout-cards .qr img{width:min(220px,100%);height:auto;max-width:220px}
+  .news-carousel{width:min(840px,100%);margin-left:auto;margin-right:auto}
 }
