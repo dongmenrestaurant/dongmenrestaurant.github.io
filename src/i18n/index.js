@@ -78,14 +78,17 @@ export const LANGS = ["zh", "en", "ja", "ko"];
 const DICTS = { zh, en, ja, ko };
 const PAGES = ["homepage", "aboutus", "menu", "deliveryinfo", "contactus"];
 
+const PREVIEW_BASE = /^\/preview(?:-[a-z0-9]+)?(?=\/|$)/;
+
 export function siteBase() {
   const path = window.location.pathname || "/";
-  return path === "/preview" || path.startsWith("/preview/") ? "/preview" : "";
+  const match = path.match(PREVIEW_BASE);
+  return match ? match[0] : "";
 }
 
 export function getLang() {
   const path = window.location.pathname || "/";
-  const rest = path.replace(/^\/preview(?=\/|$)/, "") || "/";
+  const rest = path.replace(PREVIEW_BASE, "") || "/";
   if (rest === "/en" || rest.startsWith("/en/")) return "en";
   if (rest === "/ja" || rest.startsWith("/ja/")) return "ja";
   if (rest === "/ko" || rest.startsWith("/ko/")) return "ko";
