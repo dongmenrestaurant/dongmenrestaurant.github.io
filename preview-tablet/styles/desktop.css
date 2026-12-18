@@ -1,0 +1,237 @@
+/* 電腦版 desktop-v1。只在寬度 1025px 以上套用。1024px 以下沿用 mobile.css 的直式版面。 */
+@font-face{
+  font-family:"Noto Sans TC";
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  unicode-range:U+90E8;
+  src:url("/preview-tablet/fonts/NotoSansTC-bu.ttf") format("truetype");
+}
+.d-root,.dsplash{display:none}
+
+@media (min-width: 1025px) {
+  .loadingpage-image,
+  .fade-in > .navbar,
+  .fade-in > .homepage-body,
+  .fade-in > .aboutus-body,
+  .fade-in > .menu-body,
+  .fade-in > .deliveryinfo-body,
+  .fade-in > .contactus-body,
+  .fade-in > .footer,
+  .fade-in > .footer-divider,
+  .fade-in > .lightbox{display:none !important}
+  .d-root{display:block}
+  .dsplash{
+    display:flex !important;
+    position:fixed;
+    inset:0;
+    z-index:400;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+  }
+  .dsplash.splash--out{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity 500ms linear, visibility 0s linear 500ms;
+  }
+
+/* ==========================================================================
+   東門餃子館 電腦版 desktop-v1 — 沿用手機版 v7 的設計代號（顏色、字體、毛筆線、暖紙底色）
+   設計寬度 1440px；內容最大寬度 1120px；純 CSS。
+   大標題：源樣明體 GenYoMin2 TW Bold（SIL OFL 1.1）；內文：Noto Sans TC
+   ========================================================================== */
+
+:root{
+  --red:#E60013; --red-text:#B5000F;
+  --ink:#262626; --ink-2:#4A4A4A; --ink-3:#6F6F6B;
+  --mist:#F3F3F0; --mist-2:#E6E6E2; --line:#DADAD5;
+  --paper:#F5EFE2; --paper-ink:#4A4238;
+  --brush:"GenYoMin","Noto Serif TC","Noto Serif CJK TC",serif;
+  --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --header-h:96px; --wrap:1120px; --pad:48px;
+  --ul-w:132px; --ul-h:7px; --ul-gap:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:18px;line-height:2;color:var(--paper-ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(var(--wrap),calc(100% - 2*var(--pad)));margin-left:auto;margin-right:auto}
+
+/* ---------- Header：左 Logo｜中 選單（正中）｜右 等寬空白，使選單在頁面正中 ---------- */
+.site-header{position:sticky;top:0;z-index:60;height:var(--header-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 max(var(--pad),calc((100% - var(--wrap))/2));background:rgba(255,255,255,.97);backdrop-filter:blur(6px)}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:linear-gradient(180deg,rgba(40,40,40,.07),transparent);pointer-events:none}
+.brand{justify-self:start;display:flex;align-items:center}
+.brand img{height:46px;width:auto}
+.nav{display:flex;gap:64px;justify-content:center}
+.nav__a{font-family:var(--brush);font-weight:700;font-size:23px;letter-spacing:.1em;text-indent:.1em;color:var(--ink);line-height:1;padding:10px 0;border-bottom:2px solid transparent}
+.nav__a:hover,.nav__a.is-current{color:var(--red-text);border-bottom-color:var(--red)}
+
+/* ---------- 標題（全站同一條毛筆線：寬 150／高 8，與字數無關） ---------- */
+.sec-title,.page-title{position:relative;font-family:var(--brush);font-weight:700;color:var(--ink);line-height:1.15;letter-spacing:.06em}
+.sec-title{display:inline-block;font-size:52px;padding-bottom:0;line-height:1.28;margin-bottom:34px}
+.sec-title::after,.page-title::after{content:"";position:absolute;bottom:0;width:var(--ul-w);height:var(--ul-h);background:linear-gradient(90deg,rgba(38,38,38,.9),rgba(38,38,38,.5) 70%,transparent);clip-path:polygon(0 55%,40% 10%,100% 45%,70% 100%,0 85%)}
+.sec-title::after{position:relative;display:block;left:0;bottom:auto;margin-top:var(--ul-gap)}
+.page-title{text-align:center;font-size:68px;text-indent:.06em;padding-bottom:calc(var(--ul-gap) + var(--ul-h));margin:-34px auto 0;text-shadow:0 0 18px var(--paper),0 0 6px var(--paper)}
+.page-title::after{left:50%;margin-left:calc(var(--ul-w) / -2)}
+.page-top{position:relative}
+.page-banner{height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.page-banner img{width:100%;height:100%;object-fit:cover}
+.page-body{padding:56px 0 24px}
+
+.prose{font-size:19px;line-height:2.1;color:var(--paper-ink)}
+.prose.indent{text-indent:2em}
+.prose+.prose{margin-top:1.1em}
+.more{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;font-weight:700;font-size:17px;letter-spacing:.22em;color:var(--red-text);border-bottom:1.5px solid var(--red)}
+.more:hover{color:var(--red)}
+
+/* ---------- 首頁 ---------- */
+.row{width:min(var(--wrap),calc(100% - 2*var(--pad)));margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;padding:84px 0 0}
+.row--about{padding-top:80px}
+.row__text{display:flex;flex-direction:column;align-items:flex-start}
+.row__text .sec-title{align-self:flex-start}
+.row__text .prose{font-size:20px}
+.row__photo{aspect-ratio:1/1.1;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%)}
+.row__photo img{width:100%;height:100%;object-fit:cover}
+.news{margin-top:96px;padding:0 var(--pad) 88px;text-align:center}
+.news .sec-title{display:block;width:max-content;margin:0 auto 30px;text-indent:.06em}
+.news .sec-title::after{left:auto;margin-left:auto;margin-right:auto}
+.news__text{font-size:20px;line-height:2;color:var(--paper-ink)}
+.news__text span{display:block}
+.news__text span:first-child{font-weight:700;font-size:22px;color:var(--paper-ink);margin-bottom:6px}
+
+/* ---------- 東門歷史 ---------- */
+.history .page-body{width:min(1040px,calc(100% - 2*var(--pad)))}
+.history .lead{font-size:20px;line-height:2.1;color:var(--paper-ink);padding-left:22px;border-left:2px solid var(--red)}
+.history .hrow{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:64px}
+.history .hrow .prose{font-size:19px}
+.history .hrow figure img,.history .hpair figure img{width:100%;height:auto;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.history .lead+.hrow{margin-top:56px}
+.history .hrow+.lead{margin-top:64px}
+.history .hpair{display:flex;gap:72px;align-items:flex-start;margin:64px 0 24px}
+.history .hpair figure{flex-shrink:1;flex-basis:0;min-width:0}
+
+/* ---------- 美食介紹／價目圖：整張圖＋點擊放大 ---------- */
+.enlarge{margin:0}
+.enlarge__img{display:block;cursor:zoom-in}
+.enlarge__img img{width:100%;height:auto;box-shadow:0 0 0 1px var(--line),0 12px 28px rgba(0,0,0,.10)}
+.enlarge__hint{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:48px;padding:0 2px;font-size:15px;letter-spacing:.12em;color:var(--ink-3);cursor:zoom-in}
+.enlarge__hint .ico-zoom{width:17px;height:17px;flex:none}
+.enlarge__hint span{border-bottom:1px solid var(--line);padding-bottom:2px}
+.note{width:max-content;max-width:100%;margin:6px auto 0;padding:12px 28px;font-size:16px;line-height:1.7;color:var(--paper-ink);text-align:center;background:var(--mist);box-shadow:inset 2px 0 0 var(--red)}
+.menu .enlarge+.note+.enlarge{margin-top:56px}
+
+/* ---------- 宅配資訊 ---------- */
+.delivery .intro{text-align:center;font-size:20px;line-height:2.1;color:var(--paper-ink)}
+.free{width:max-content;max-width:100%;margin:30px auto 0;padding:14px 44px;text-align:center;font-weight:700;font-size:18px;line-height:1.75;color:var(--red-text);border:1px solid var(--red);position:relative}
+.free::before{content:"";position:absolute;left:-1px;top:-1px;width:6px;bottom:-1px;background:var(--red)}
+.sheet-whole{width:min(960px,100%);margin:44px auto 0}
+.price-note{margin-top:0;font-size:15px;color:var(--ink-3);text-align:right}
+
+/* ---------- 外帶自取 ---------- */
+.takeout .call{text-align:center;padding:8px 0 0}
+.takeout .call p{display:inline-block;font-family:var(--brush);font-weight:700;font-size:34px;line-height:1.5;letter-spacing:.05em;text-indent:.05em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:9px}
+.qr{display:block;margin:48px auto 24px;width:332px;padding:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 28px rgba(0,0,0,.12)}
+.qr img{width:300px;height:300px}
+
+/* ---------- Footer：左 聯絡｜中 營業時間（頁面正中）｜右 外部連結（圖示）｜底 版權 ---------- */
+.footer-divider{border:0;border-top:1px solid var(--line);margin:56px 0 0}
+.news+.footer-divider{margin-top:0}
+.home+.footer-divider{margin-top:48px}
+.site-footer{background:var(--mist);color:var(--paper-ink);padding:48px max(var(--pad),calc((100% - var(--wrap))/2)) 28px}
+.footer-in{display:grid;grid-template-columns:1fr auto 1fr;gap:48px;align-items:start}
+.footer-col--l{justify-self:start}
+.footer-col--c{justify-self:center}
+.footer-col--r{justify-self:end;width:284px;display:flex;flex-direction:column;align-items:stretch}
+.footer-h{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:700;font-size:15px;letter-spacing:.35em;color:var(--ink);position:relative}
+.footer-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.site-footer{position:relative;overflow:hidden}
+.footer-in{position:relative}
+.footer-tel{display:block;font-size:22px;font-weight:500;letter-spacing:.04em;color:var(--ink);line-height:48px}
+.footer-mail{display:block;font-size:17px;color:var(--paper-ink);line-height:44px}
+.hours{display:grid;grid-template-columns:max-content max-content max-content;font-size:17px}
+.hours>div{padding:14px 0;font-size:17px;line-height:1.5;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.hours .d{display:grid;grid-template-columns:1em 1em 1em;align-items:baseline;font-weight:700;letter-spacing:0;padding-right:30px;text-align:center;color:var(--ink)}
+.hours .d__w,.hours .d__s{text-align:center}
+.hours .d__w--mid{grid-column:1 / -1}
+.hours .d__s{font-weight:400;color:var(--paper-ink)}
+.hours .t{color:var(--ink)}
+.hours .t1{padding-right:32px}
+.social{display:flex;justify-content:space-between;align-items:center;margin-top:6px;margin-left:-12px;margin-right:-12px}
+.social a{width:56px;height:56px;display:grid;place-items:center;color:var(--ink)}
+.social a:hover{color:var(--red-text)}
+.social i{width:32px;height:32px;display:block;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.i-map{--icon:url("/preview-tablet/images/googlemapsicon.svg")}.i-fb{--icon:url("/preview-tablet/images/facebookicon.svg")}.i-ig{--icon:url("/preview-tablet/images/instagramicon.svg")}.i-mail{--icon:url("/preview-tablet/images/emailicon.svg")}
+.copyright{margin:36px 0 0;text-align:center;font-size:14px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- Lightbox ---------- */
+.lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(22,22,22,.94)}
+.lightbox-open .lightbox{display:block}
+.lightbox__close{position:absolute;top:20px;right:24px;z-index:2;width:52px;height:52px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.lightbox__close svg{width:22px;height:22px}
+.lightbox__stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:32px}
+.lightbox__stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out}
+
+/* ---------- 開頭動畫（上下留白，不變形） ---------- */
+ .dsplash{position:fixed;inset:0;z-index:200;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+ .dsplash__bar{flex:1 1 0;background-size:100% 100%;background-repeat:no-repeat}
+ .dsplash__bar--top{background-image:url("/preview-tablet/images/desktop/splash-d-top.png")}
+ .dsplash__bar--bottom{background-image:url("/preview-tablet/images/desktop/splash-d-bottom.png")}
+ .dsplash img{display:block;flex:none;width:100%;height:auto;max-height:100vh;object-fit:contain}
+
+  .d-root .lightbox{
+    display:none;
+    padding:0;
+    overflow:hidden;
+    z-index:100;
+    background:rgba(22,22,22,.94);
+  }
+  .lightbox-open .d-root .lightbox{display:block}
+  .d-root .lightbox__stage{padding:32px}
+  .d-root .lightbox__stage img{
+    width:auto;
+    max-width:100%;
+    max-height:100%;
+    height:auto;
+    margin:0;
+    object-fit:contain;
+  }
+  html body{
+    margin:0;
+    width:auto;
+    max-width:none;
+    font-family:var(--sans);
+    font-size:18px;
+    line-height:2;
+    color:var(--paper-ink);
+    background:var(--paper);
+  }
+  .d-page{animation:d-page-in 300ms ease}
+  @keyframes d-page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .footer-in > *,
+  .row > *,
+  .history .hrow > *,
+  .history .hpair > *{min-width:0}
+  .d-root,.site-header,.site-footer{max-width:100%}
+  /* 1025–1279：導覽字距與頁尾欄距收一點，避免日文導覽或三欄頁尾超出視窗。 */
+  @media (max-width: 1279px){
+    .nav{gap:28px}
+    .nav__a{font-size:20px}
+    .brand img{height:40px}
+    .row{gap:40px}
+    .footer-in{gap:24px}
+    .footer-col--r{width:auto}
+    .social{margin-left:0;margin-right:0}
+    .site-header{padding-left:28px;padding-right:28px}
+    .site-footer{padding-left:28px;padding-right:28px}
+    .history .hrow,.history .hpair{gap:40px}
+    .page-title{font-size:56px}
+    .sec-title{font-size:44px}
+  }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce){
+  .d-page,.dsplash,.dsplash.splash--out{animation:none !important;transition:none !important}
+}
