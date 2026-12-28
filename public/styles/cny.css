@@ -17,11 +17,11 @@
 .cny-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(230,0,19,.35);border-radius:3px;pointer-events:none}
 
 .news--top{margin-top:0}
-.news-carousel{width:100%}
-.news-viewport{display:grid}
-.news-viewport > .news-item{grid-area:1 / 1;visibility:hidden;pointer-events:none}
+.news-carousel{width:100%;max-width:100%;min-width:0}
+.news-viewport{display:grid;min-width:0;max-width:100%}
+.news-viewport > .news-item{grid-area:1 / 1;visibility:hidden;pointer-events:none;min-width:0;max-width:100%}
 .news-viewport > .news-item.is-active{visibility:visible;pointer-events:auto}
-.news-item{display:flex;flex-direction:column;background:#fff;border:1px solid #E3DACA;border-radius:6px}
+.news-item{display:flex;flex-direction:column;min-width:0;max-width:100%;background:#fff;border:1px solid #E3DACA;border-radius:6px}
 .news-item--orig{padding:16px 18px}
 .news--top .news-item,.news--top .news__text,.news--top .news__text span{text-align:center}
 .news-card__actions{display:flex;gap:12px;margin-top:auto;padding-top:18px}

@@ -146,8 +146,9 @@ html[lang="ko"] .card-btn{
   letter-spacing:.02em;
   text-indent:0;
 }
-.news-cta,.card-btn{min-width:0}
-.news-cta>span,.card-btn>span:first-child{text-align:center}
+.news-cta,.card-btn{min-width:0;max-width:100%}
+.news-cta>span,.card-btn>span:first-child{text-align:center;overflow-wrap:anywhere}
+.news--top .news__text,.news--top .news__flow{min-width:0;max-width:100%}
 
 @media (max-width:1024px){
   .news--top .cny-news .news__text>span.news__flow,
@@ -160,7 +161,7 @@ html[lang="ko"] .card-btn{
     line-height:1.7;
     margin:0;
     text-wrap:pretty;
-    overflow-wrap:normal;
+    overflow-wrap:anywhere;
   }
   .news--top .cny-news .news__text>span.news__flow:first-child,
   .news--top .news__text>span.news__flow:first-child{font-size:17px;font-weight:700;margin-bottom:6px}
@@ -182,7 +183,7 @@ html[lang="ko"] .card-btn{
   .news--top .news__text>span.news__flow:first-child{font-weight:700;margin-bottom:8px}
   html[lang="en"] .news--top .news__text>span.news__flow,
   html[lang="ja"] .news--top .news__text>span.news__flow,
-  html[lang="ko"] .news--top .news__text>span.news__flow{text-wrap:balance;overflow-wrap:normal}
+  html[lang="ko"] .news--top .news__text>span.news__flow{text-wrap:balance;overflow-wrap:anywhere}
   html[lang="ja"] .news--top .news__text>span.news__flow,
   html[lang="ko"] .news--top .news__text>span.news__flow{word-break:keep-all;line-break:strict}
   .lang-switch a{font-size:13px}
